@@ -24,6 +24,9 @@ WORKDIR /app
 ENV NODE_ENV=production \
 	PORT=3000
 
+# The Bun base can trail Alpine security fixes. Update only the final runtime layer.
+RUN apk upgrade --no-cache
+
 COPY --chown=bun:bun --from=prod-deps /app/node_modules ./node_modules
 COPY --chown=bun:bun --from=builder /app/.output ./.output
 COPY --chown=bun:bun --from=builder /app/drizzle ./drizzle
