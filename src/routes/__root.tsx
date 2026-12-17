@@ -75,7 +75,7 @@ export function useBranding(): Branding {
 }
 
 export function useRouterAppContext(): RouterContext {
-	return useRouteContext({ from: Route.id });
+	return useRouteContext({ from: Route.id, structuralSharing: false });
 }
 
 function RootComponent() {
