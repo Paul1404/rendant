@@ -387,3 +387,5 @@ aggregates. SVU_REVENUE_KEY authenticates the fixed HTTPS endpoint server-side.
 Keep contributions out of signed protocols, event statistics and VAT reports.
 The Kontor2 feed keeps other payments (`paid`) and collected SEPA amounts
 (`submitted`) disjoint. Add both once. Never add pending debits or forecasts.
+The home annual KPI and Umsätze use the same annualIncome calculation and
+overlap check. Never allocate annual Kontor2 totals to months or chart points.

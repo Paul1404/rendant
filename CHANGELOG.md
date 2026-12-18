@@ -3,6 +3,10 @@
 Alle nennenswerten Änderungen an diesem Projekt. Neueste zuerst. Die Version
 hier entspricht `package.json` und der Versionsmarke in der App.
 
+## 1.64.2 - 2026-12-18
+
+- Auf der Startseite sehen Vorstand und Administration des SVU die Jahreseinnahmen einschließlich bezahlter Mitgliedsbeiträge. Der Beitragsanteil steht direkt unter der Gesamtsumme.
+
 ## 1.64.1 - 2026-12-18
 
 - Eingezogene Mitgliedsbeiträge zählen einmal zu den bezahlten Beiträgen und den Gesamteinnahmen. Rücklastschriften mindern beide Summen.

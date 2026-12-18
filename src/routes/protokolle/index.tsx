@@ -1,12 +1,15 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Plus, Receipt, SearchX } from "lucide-react";
+import { useContributions } from "@/components/club-income";
 import { FinanceOverview } from "@/components/dashboard-stats";
 import { DashboardToolbar } from "@/components/dashboard-toolbar";
 import { PageHeader } from "@/components/page-header";
 import { ProtokollList } from "@/components/protokoll-list";
 import { Button } from "@/components/ui/button";
 import { Money } from "@/components/ui/money";
+import { toComparisonEntries } from "@/lib/anlass-comparison";
+import { annualIncome } from "@/lib/club-income";
 import {
 	availableYears,
 	filterByRange,
@@ -100,6 +103,26 @@ function ProtokolleListPage() {
 	const includeStorniert = search.storno === true;
 	const timeRange: TimeRange = search.range ?? "year";
 	const selectedYear = search.jahr;
+	const showContributions =
+		(user.role === "admin" || user.role === "board") &&
+		(timeRange === "year" ||
+			(timeRange === "all" && selectedYear !== undefined));
+	const contributions = useContributions(showContributions);
+	const snapshot =
+		showContributions && !contributions.isError ? contributions.data : null;
+	const fees = snapshot?.available
+		? snapshot.years.find(
+				(y) =>
+					y.year === (selectedYear ?? snapshot.current) &&
+					y.year <= snapshot.current,
+			)
+		: undefined;
+	const income = fees
+		? annualIncome(toComparisonEntries(historical, all), fees)
+		: undefined;
+	const unavailable =
+		showContributions &&
+		(contributions.isError || snapshot?.available === false);
 	const query = (search.q ?? "").trim();
 	const selectedDrilldown = parseDateWindow(search.von, search.bis);
 
@@ -158,9 +181,11 @@ function ProtokolleListPage() {
 				}
 			/>
 
-			{hasAnyData ? (
+			{hasAnyData || income?.paidContributions ? (
 				<FinanceOverview
 					key={`${selectedYear ?? timeRange}-${search.chart ?? "default"}`}
+					income={income}
+					contributionsUnavailable={unavailable}
 					period={period}
 					context={context}
 					rangeLabel={

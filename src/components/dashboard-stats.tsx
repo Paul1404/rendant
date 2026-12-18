@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Money } from "@/components/ui/money";
 import { FieldLabel } from "@/components/ui/section";
+import type { annualIncome } from "@/lib/club-income";
 import { type DateWindow, filterByDateWindow } from "@/lib/dashboard-stats";
 import { formatDateDe } from "@/lib/date";
 import {
@@ -32,13 +33,15 @@ import {
 	type PeriodStats,
 	revenueOf,
 } from "@/lib/finance";
-import { formatCent, formatPercent } from "@/lib/money";
+import { formatCent, formatCentSymbol, formatPercent } from "@/lib/money";
 import { orpc } from "@/lib/orpc";
 import type { ProtokollRow } from "@/lib/protokoll-types";
 import { formatUstSatz } from "@/lib/ust";
 import { cn } from "@/lib/utils";
 
 type Props = {
+	income?: ReturnType<typeof annualIncome>;
+	contributionsUnavailable?: boolean;
 	period: PeriodStats;
 	context: FinanceContext;
 	rangeLabel: string;
@@ -56,9 +59,9 @@ type Props = {
 
 const GRANULARITIES: Granularity[] = ["day", "week", "month"];
 const TREND_TITLE: Record<Granularity, string> = {
-	day: "Umsatzverlauf · letzte 30 Tage",
-	week: "Umsatzverlauf · letzte 12 Wochen",
-	month: "Umsatzverlauf · letzte 12 Monate",
+	day: "Kassenumsatz der letzten 30 Tage",
+	week: "Kassenumsatz der letzten 12 Wochen",
+	month: "Kassenumsatz der letzten 12 Monate",
 };
 const TREND_SUBTITLE: Record<Granularity, string> = {
 	day: "Tageseinnahmen inkl. Kartenzahlung je Tag",
@@ -67,6 +70,8 @@ const TREND_SUBTITLE: Record<Granularity, string> = {
 };
 
 export function FinanceOverview({
+	income,
+	contributionsUnavailable,
 	period,
 	context,
 	rangeLabel,
@@ -78,6 +83,7 @@ export function FinanceOverview({
 	selectedDrilldown,
 	onChartChange,
 }: Props) {
+	const combined = income && !income.overlap ? income : undefined;
 	const [granularity, setGranularity] =
 		useState<Granularity>(initialGranularity);
 	const series = useMemo(
@@ -107,10 +113,25 @@ export function FinanceOverview({
 				<KpiCard
 					icon={TrendingUp}
 					variant="hero"
-					label={`Umsatz · ${rangeLabel}`}
+					label={
+						combined
+							? `Einnahmen ${combined.year}`
+							: income?.overlap || contributionsUnavailable
+								? "Nur Kasse"
+								: `Umsatz · ${rangeLabel}`
+					}
+					value={combined ? formatCentSymbol(combined.total) : undefined}
 					cent={period.revenueTotal}
 					hint={
-						rangeLabel === "Dieser Monat" ? (
+						combined ? (
+							<Link to="/protokolle/umsaetze" className="hover:underline">
+								Beiträge: {formatCentSymbol(combined.paidContributions)}
+							</Link>
+						) : income?.overlap ? (
+							"Beiträge separat wegen möglicher Doppelzählung"
+						) : contributionsUnavailable ? (
+							"Kontor2 nicht verfügbar"
+						) : rangeLabel === "Dieser Monat" ? (
 							<MomDelta
 								pct={context.momPct}
 								thisMonth={context.thisMonthTotal}
@@ -127,13 +148,13 @@ export function FinanceOverview({
 					cent={period.expenses}
 					hint={
 						period.revenueTotal > 0
-							? `${formatPercent((period.expenses / period.revenueTotal) * 100)} des Umsatzes`
+							? `${formatPercent((period.expenses / period.revenueTotal) * 100)} des Kassenumsatzes`
 							: "Kein Umsatz im Zeitraum"
 					}
 				/>
 				<KpiCard
 					icon={CreditCard}
-					label="Kartenzahlungen"
+					label="Per Karte"
 					cent={period.revenueCard}
 					hint={
 						period.cardSharePct === null
