@@ -179,6 +179,7 @@ import {
 	listInvites,
 	revokeInvite,
 } from "@/server/services/invitations";
+import { readContributions } from "@/server/services/kontor2";
 import {
 	getUserNotifyPref,
 	setUserNotifyPref,
@@ -1093,6 +1094,9 @@ const profile = {
 // ---- Historical revenue -------------------------------------------------
 
 const historicalRevenue = {
+	contributions: permitted("finance.read").handler(({ context }) =>
+		readContributions(context.tenant),
+	),
 	list: permitted("finance.read").handler(() => listHistoricalRevenues()),
 	page: permitted("finance.read")
 		.input(HistoricalRevenuePageSchema)
