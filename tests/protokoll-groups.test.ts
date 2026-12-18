@@ -56,6 +56,42 @@ describe("receipt event groups", () => {
 		expect(groups.map((group) => group.items.length)).toEqual([2, 1, 1]);
 	});
 
+	it("groups legacy sales points without changing receipt labels or amounts", () => {
+		const rows = [
+			receipt("bar", { anlass_katalog_id: null, anlass: "Veranstaltungen · Vereinsfest  (Schnapsbar)", tageseinnahmen_cent: 10000 }),
+			receipt("main", { anlass_katalog_id: null, anlass: "Veranstaltungen · Vereinsfest", tageseinnahmen_cent: 20000 }),
+			receipt("other", { anlass_katalog_id: null, anlass: "Veranstaltungen · Vereinsfest", tageseinnahmen_cent: 30000, kartenzahlung_cent: 5000 }),
+		];
+		const [group] = groupProtokollEvents(rows);
+		expect(group.items).toEqual(rows);
+		expect(group.label).toBe("Veranstaltungen · Vereinsfest");
+		expect(group.sumActiveCent).toBe(65000);
+		expect(group.hasCardRevenue).toBe(true);
+		expect(paginateProtokollEvents(groupProtokollEvents(rows), 2)).toEqual([rows]);
+		expect(rows[0].anlass).toContain("(Schnapsbar)");
+	});
+
+	it("preserves meaningful qualifiers and catalogue boundaries", () => {
+		const groups = groupProtokollEvents([
+			receipt("base", { anlass_katalog_id: null, anlass: "Turnier" }),
+			receipt("women", { anlass_katalog_id: null, anlass: "Turnier (Damen)" }),
+			receipt("youth", { anlass_katalog_id: null, anlass: "Turnier (Jugend)" }),
+			receipt("catalogue", { anlass: "Turnier (Bar)" }),
+			receipt("date", { anlass_katalog_id: null, anlass: "Turnier (Theke)", anlass_datum: "2026-10-18" }),
+			receipt("area", { anlass_katalog_id: null, anlass: "Turnier (Kasse 2)", umsatzbereich: "eintrittsgelder" }),
+		]);
+		expect(groups).toHaveLength(6);
+	});
+
+	it("normalizes whitespace and combines multiple legacy sales points", () => {
+		const groups = groupProtokollEvents([
+			receipt("1", { anlass_katalog_id: null, anlass: " Sommerfest  (Theke) " }),
+			receipt("2", { anlass_katalog_id: null, anlass: "sommerfest (Küche)" }),
+			receipt("3", { anlass_katalog_id: null, anlass: "Sommerfest" }),
+		]);
+		expect(groups.map((group) => group.items.length)).toEqual([3]);
+	});
+
 	it("totals active cash and card revenue in cents, excluding cancellations", () => {
 		const [group] = groupProtokollEvents([
 			receipt("154"),
