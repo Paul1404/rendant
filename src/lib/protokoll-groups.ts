@@ -8,8 +8,20 @@ export type ProtokollEventGroup = {
 	hasCardRevenue: boolean;
 };
 
-// A catalogue occasion repeats across dates. Legacy rows without a catalogue
-// reference only belong together when their full labels agree.
+// Sales-point notes distinguish tills within an event. Other qualifiers can
+// identify different events and must remain part of the grouping key.
+function legacyEventLabel(label: string): string {
+	return label
+		.trim()
+		.replace(/\s+/g, " ")
+		.replace(
+			/\s+\((?:Schnapsbar|Cocktailbar|Bierbar|Weinbar|Bar|Theke|Küche|Grill|Kasse(?: \d+)?)\)$/iu,
+			"",
+		);
+}
+
+// Catalogue identity, date and reporting area remain authoritative. Legacy
+// labels differ only by whitespace, casing or an explicit sales-point note.
 export function groupProtokollEvents(
 	items: ProtokollRow[],
 ): ProtokollEventGroup[] {
@@ -18,14 +30,17 @@ export function groupProtokollEvents(
 		const key = JSON.stringify([
 			item.anlass_datum,
 			item.anlass_katalog_id ? "catalogue" : "label",
-			item.anlass_katalog_id ?? item.anlass.trim().toLocaleLowerCase("de-DE"),
+			item.anlass_katalog_id ??
+				legacyEventLabel(item.anlass).toLocaleLowerCase("de-DE"),
 			item.umsatzbereich,
 		]);
 		let group = groups.get(key);
 		if (!group) {
 			group = {
 				key,
-				label: item.anlass,
+				label: item.anlass_katalog_id
+					? item.anlass
+					: legacyEventLabel(item.anlass),
 				items: [],
 				sumActiveCent: 0,
 				hasCardRevenue: false,

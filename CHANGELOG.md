@@ -3,6 +3,12 @@
 Alle nennenswerten Änderungen an diesem Projekt. Neueste zuerst. Die Version
 hier entspricht `package.json` und der Versionsmarke in der App.
 
+## 1.63.1 - 2026-12-18
+
+- Kassen derselben Veranstaltung werden auch mit Zusätzen wie „(Schnapsbar)“
+  gemeinsam angezeigt. Die Summe enthält alle aktiven Belege und Kartenzahlungen;
+  Belegtexte bleiben unverändert.
+
 ## 1.63.0 - 2026-11-02
 
 - E-Mail, MCP, SumUp und DATEV lassen sich unter admin.rendant.app für den
