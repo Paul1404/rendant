@@ -2,18 +2,23 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import type { ComparisonEntry } from "@/lib/anlass-comparison";
-import { clubIncome } from "@/lib/club-income";
+import { annualIncome } from "@/lib/club-income";
 import { formatCentSymbol as money } from "@/lib/money";
 import { orpc } from "@/lib/orpc";
 
-export function ClubIncome({ entries }: { entries: ComparisonEntry[] }) {
-	const [selected, setSelected] = useState<number>();
-	const query = useQuery(
+export function useContributions(enabled = true) {
+	return useQuery(
 		orpc.historicalRevenue.contributions.queryOptions({
+			enabled,
 			refetchInterval: 60000,
 			refetchOnWindowFocus: "always",
 		}),
 	);
+}
+
+export function ClubIncome({ entries }: { entries: ComparisonEntry[] }) {
+	const [selected, setSelected] = useState<number>();
+	const query = useContributions();
 	const data = query.data;
 	if (query.isError || data?.available === false)
 		return (
@@ -25,13 +30,9 @@ export function ClubIncome({ entries }: { entries: ComparisonEntry[] }) {
 	if (!data) return null;
 	const year = data.years.find((y) => y.year === (selected ?? data.current));
 	if (!year) return null;
-	const currentEntries = entries.filter(
-		(e) => Number(e.date.slice(0, 4)) === year.year,
-	);
-	const turnover = currentEntries.reduce((sum, e) => sum + e.revenueCent, 0);
-	const { paidContributions, total } = clubIncome(turnover, year);
-	const overlap = currentEntries.some((e) =>
-		/mitglieds?beitr|vereinsbeitr/i.test(e.occasion),
+	const { turnover, paidContributions, total, overlap } = annualIncome(
+		entries,
+		year,
 	);
 	const next = data.years.find((y) => y.year === year.year + 1);
 	return (
