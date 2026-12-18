@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import type { ComparisonEntry } from "@/lib/anlass-comparison";
+import { clubIncome } from "@/lib/club-income";
 import { formatCentSymbol as money } from "@/lib/money";
 import { orpc } from "@/lib/orpc";
 
@@ -28,6 +29,7 @@ export function ClubIncome({ entries }: { entries: ComparisonEntry[] }) {
 		(e) => Number(e.date.slice(0, 4)) === year.year,
 	);
 	const turnover = currentEntries.reduce((sum, e) => sum + e.revenueCent, 0);
+	const { paidContributions, total } = clubIncome(turnover, year);
 	const overlap = currentEntries.some((e) =>
 		/mitglieds?beitr|vereinsbeitr/i.test(e.occasion),
 	);
@@ -57,38 +59,30 @@ export function ClubIncome({ entries }: { entries: ComparisonEntry[] }) {
 						<dd className="text-lg font-semibold">{money(turnover)}</dd>
 					</div>
 					<div>
-						<dt>Beiträge als bezahlt gebucht</dt>
-						<dd className="text-lg font-semibold">{money(year.paid)}</dd>
+						<dt>Bezahlte Mitgliedsbeiträge</dt>
+						<dd className="text-lg font-semibold">
+							{money(paidContributions)}
+						</dd>
 					</div>
 					{!overlap && (
 						<div>
-							<dt>Summe ohne SEPA-Einzüge</dt>
-							<dd className="text-lg font-semibold">
-								{money(turnover + year.paid)}
+							<dt>Gesamteinnahmen</dt>
+							<dd className="text-xl font-semibold text-primary">
+								{money(total)}
 							</dd>
 						</div>
 					)}
 				</dl>
-				{overlap ? (
+				{overlap && (
 					<p className="text-sm">
 						Mögliche Doppelzählung bei Mitgliedsbeiträgen. Die Summen bleiben
 						getrennt.
 					</p>
-				) : (
-					<div className="border-y py-3">
-						<p className="text-sm">
-							Vorläufige Summe mit eingereichten Lastschriften
-						</p>
-						<p className="text-2xl font-semibold text-primary">
-							{money(turnover + year.paid + year.submitted)}
-						</p>
-					</div>
 				)}
-				<p className="text-sm">
-					Kontor2 hat für {year.year} Beiträge von {money(year.billed)}{" "}
-					abgerechnet. Davon sind {money(year.submitted)} zum Einzug
-					eingereicht, {money(year.pending)} vorbereitet und {money(year.open)}{" "}
-					offen.
+				<p className="border-t pt-3 text-sm">
+					Von den bezahlten Beiträgen wurden {money(year.submitted)} per SEPA
+					eingezogen. Insgesamt abgerechnet: {money(year.billed)}. Offen:{" "}
+					{money(year.open)}. Zum Einzug vorbereitet: {money(year.pending)}.
 				</p>
 				{[year, next].map((y) =>
 					y && y.forecast !== null ? (
@@ -100,10 +94,9 @@ export function ClubIncome({ entries }: { entries: ComparisonEntry[] }) {
 					) : null,
 				)}
 				<p className="text-xs text-muted-foreground">
-					Beiträge zählen nach Beitragsjahr. Eingereichte Lastschriften sind
-					noch kein bestätigter Geldeingang. Prognosen sind in keiner Summe
-					enthalten. Die folgenden Kassenauswertungen enthalten keine
-					Kontor2-Beiträge.
+					Beiträge zählen nach Beitragsjahr. Erfasste Rücklastschriften mindern
+					die bezahlten Beiträge. Prognosen sind in keiner Summe enthalten. Die
+					folgenden Kassenauswertungen enthalten keine Kontor2-Beiträge.
 				</p>
 			</CardContent>
 		</Card>
