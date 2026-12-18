@@ -3,6 +3,10 @@
 Alle nennenswerten Änderungen an diesem Projekt. Neueste zuerst. Die Version
 hier entspricht `package.json` und der Versionsmarke in der App.
 
+## 1.64.1 - 2026-12-18
+
+- Eingezogene Mitgliedsbeiträge zählen einmal zu den bezahlten Beiträgen und den Gesamteinnahmen. Rücklastschriften mindern beide Summen.
+
 ## 1.64.0 - 2026-12-18
 
 - Der SVU sieht unter Umsätze die Mitgliedsbeiträge aus Kontor2 neben den Kassenumsätzen. Die Jahresübersicht trennt gebuchte Zahlungen, eingereichte Lastschriften und Prognosen.
