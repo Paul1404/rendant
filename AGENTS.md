@@ -379,3 +379,9 @@ Container security builds the production image and scans OS and library packages
 Retain the complete report. Fixable HIGH/CRITICAL findings block delivery;
 upstream-unfixed findings remain visible and require explicit review. Do not add
 blanket scanner ignores or weaken these gates to make a release pass.
+
+## Kontor2
+
+Only SVU board and admin sessions with finance.read may load annual contribution
+aggregates. SVU_REVENUE_KEY authenticates the fixed HTTPS endpoint server-side.
+Keep contributions out of signed protocols, event statistics and VAT reports.

@@ -3,6 +3,10 @@
 Alle nennenswerten Änderungen an diesem Projekt. Neueste zuerst. Die Version
 hier entspricht `package.json` und der Versionsmarke in der App.
 
+## 1.64.0 - 2026-12-18
+
+- Der SVU sieht unter Umsätze die Mitgliedsbeiträge aus Kontor2 neben den Kassenumsätzen. Die Jahresübersicht trennt gebuchte Zahlungen, eingereichte Lastschriften und Prognosen.
+
 ## 1.63.1 - 2026-12-18
 
 - Kassen derselben Veranstaltung werden auch mit Zusätzen wie „(Schnapsbar)“

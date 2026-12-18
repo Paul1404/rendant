@@ -1,9 +1,11 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import { ClubIncome } from "@/components/club-income";
 import { HistoricalRevenueOverview } from "@/components/historical-revenue-overview";
 import { PageHeader } from "@/components/page-header";
 import { RevenueHighlights } from "@/components/revenue-highlights";
 import { SumupOpenDays } from "@/components/sumup-open-days";
+import { toComparisonEntries } from "@/lib/anlass-comparison";
 import { orpc, orpcClient } from "@/lib/orpc";
 import { hasPermission } from "@/lib/permissions";
 import { requireClubPermission } from "@/lib/route-permissions";
@@ -54,6 +56,9 @@ function RevenueComparisonPage() {
 				title="Umsätze im Vergleich"
 				description="Umsätze nach Bereich und Zeitraum, einschließlich Altunterlagen."
 			/>
+			{(user.role === "admin" || user.role === "board") && (
+				<ClubIncome entries={toComparisonEntries(historical, protocols)} />
+			)}
 			<RevenueHighlights historical={historical} protocols={protocols} />
 			{sumupActive ? (
 				<SumupOpenDays canCreate={hasPermission(user, "protocols.create")} />
