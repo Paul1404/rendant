@@ -265,7 +265,10 @@ export function SumupImportDialog({
 															{formatWeekdayDe(day.datum)}{" "}
 															{formatDateDe(day.datum)}
 														</span>
-														<span className="block text-xs text-muted-foreground">
+														<span
+															data-financial
+															className="block text-xs text-muted-foreground"
+														>
 															{day.anzahl}{" "}
 															{day.anzahl === 1 ? "Zahlung" : "Zahlungen"}
 															{day.erstattet_cent > 0
@@ -309,11 +312,16 @@ export function SumupImportDialog({
 																	: ""}
 															</span>
 															{t.refunded_cent > 0 ? (
-																<span className="text-muted-foreground">
+																<span
+																	data-financial
+																	className="text-muted-foreground"
+																>
 																	-{formatCent(t.refunded_cent)}
 																</span>
 															) : null}
-															<span>{formatCent(t.amount_cent)}</span>
+															<span data-financial>
+																{formatCent(t.amount_cent)}
+															</span>
 														</li>
 													))}
 												</ul>
@@ -346,7 +354,7 @@ export function SumupImportDialog({
 									{summary.anzahl}{" "}
 									{summary.anzahl === 1 ? "Zahlung" : "Zahlungen"}:
 								</span>{" "}
-								<span className="font-medium tabular-nums">
+								<span data-financial className="font-medium tabular-nums">
 									{formatCent(summary.kartenzahlung_cent)}
 								</span>
 							</>

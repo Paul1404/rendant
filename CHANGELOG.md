@@ -3,6 +3,11 @@
 Alle nennenswerten Änderungen an diesem Projekt. Neueste zuerst. Die Version
 hier entspricht `package.json` und der Versionsmarke in der App.
 
+## 1.65.0 - 2026-12-19
+
+- Mit dem Auge neben der Farbauswahl verwischst du Beträge und Diagramme. Die Einstellung bleibt beim Seitenwechsel und Neuladen im selben Tab erhalten. Ein weiterer Klick zeigt die Zahlen wieder an.
+- Ein Klick oder Tipp auf die Guilloché dreht sie einmal. Das geht auch mit der Eingabe- oder Leertaste. Bei reduzierter Bewegung bleibt sie stehen.
+
 ## 1.64.10 - 2026-12-19
 
 - Das Wasserzeichen kommt nach einer letzten Umdrehung zur Ruhe. Die übrigen Animationen behalten ihr Tempo.

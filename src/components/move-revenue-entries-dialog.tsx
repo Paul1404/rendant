@@ -186,7 +186,10 @@ export function MoveRevenueEntriesDialog({
 								und {entries.length - 12} weitere
 							</p>
 						) : null}
-						<p className="border-border/60 border-t pt-1.5 font-medium">
+						<p
+							data-financial
+							className="border-border/60 border-t pt-1.5 font-medium"
+						>
 							Summe {formatCent(totalCent)}
 						</p>
 					</div>

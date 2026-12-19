@@ -24,7 +24,7 @@ export function SplitBar({
 	const total = segments.reduce((sum, s) => sum + Math.max(0, s.value), 0);
 
 	return (
-		<div className="w-full">
+		<div data-financial className="w-full">
 			<div className="flex h-3 w-full overflow-hidden rounded-full bg-border">
 				{total > 0
 					? segments.map((segment) => {

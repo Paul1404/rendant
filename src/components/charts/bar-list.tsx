@@ -22,7 +22,7 @@ export function BarList({
 	const max = Math.max(1, ...items.map((item) => Math.max(0, item.value)));
 
 	return (
-		<ul className="space-y-3">
+		<ul data-financial className="space-y-3">
 			{items.map((item) => {
 				const width = (Math.max(0, item.value) / max) * 100;
 				return (

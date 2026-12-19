@@ -46,7 +46,10 @@ export function useDashboardOpening() {
 		});
 
 		const rosette = document.querySelector<HTMLElement>("[data-rosette]");
-		if (rosette?.getClientRects().length) {
+		if (
+			rosette?.getClientRects().length &&
+			window.matchMedia("(min-width: 1200px)").matches
+		) {
 			const arrival = 2250;
 			const duration = arrival + 2700;
 			play(

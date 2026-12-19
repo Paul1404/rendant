@@ -130,6 +130,13 @@ update the appropriate canonical documentation in the same change.
   `docs/multi-tenancy.md`. A rollback to a pre-tenant application after migration
   is unsafe. Preserve a recovery point before the first production cutover.
 
+## Financial privacy
+
+- Use `Money` for amounts. Mark other financial displays, inputs and charts
+  with `data-financial`, including content in portals. Native title tooltips
+  render outside CSS filters. Check them separately. The tab setting is visual
+  only and must never affect permissions, stored values, documents or exports.
+
 ## Multi-user correctness
 
 - Assume multiple people and multiple app instances can mutate the same data at

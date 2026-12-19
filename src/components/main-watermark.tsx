@@ -28,16 +28,16 @@ export function MainWatermark() {
 	useLayoutEffect(() => setPending(false), []);
 	return (
 		<div
-			aria-hidden="true"
 			data-pending={pending || undefined}
-			className="motion-safe:data-pending:invisible pointer-events-none fixed inset-0 z-0 hidden overflow-hidden min-[900px]:block"
+			className="motion-safe:data-pending:invisible pointer-events-none relative mb-4 min-[1200px]:fixed min-[1200px]:inset-0 min-[1200px]:z-0 min-[1200px]:mb-0 min-[1200px]:overflow-hidden"
 		>
 			<svg
+				aria-hidden="true"
 				data-ribbon
 				viewBox="0 0 1200 900"
 				fill="none"
 				focusable="false"
-				className="fixed top-16 h-[56rem] w-[75rem] max-w-none overflow-visible"
+				className="hidden min-[1200px]:block fixed top-16 h-[56rem] w-[75rem] max-w-none overflow-visible"
 				style={{
 					// Keep the large rosette in the unused right gutter. On ultra-wide
 					// screens the cap lets it fade beyond the viewport instead of exposing
@@ -102,83 +102,96 @@ export function MainWatermark() {
 			{/* Move a tightly bounded layer so the masked strokes are painted once. */}
 			<div
 				data-rosette
-				className="absolute w-[40rem]"
-				style={{
-					// Round to an even pixel size so WebKit keeps the pivot stationary.
-					width: "round(nearest, 56rem * 640 / 900, 2px)",
-					aspectRatio: "1",
-					top: "calc(4rem + 56rem * 330 / 900)",
-					left: "calc(100vw - min(16rem, max(0px, 25vw - 18rem)) - 27.5rem + 56rem * 120 / 900)",
-				}}
+				className="relative mx-auto aspect-square w-24 min-[1200px]:absolute min-[1200px]:w-[40rem]"
 			>
-				<svg
-					viewBox="720 330 640 640"
-					fill="none"
-					focusable="false"
-					className="size-full"
+				<button
+					type="button"
+					aria-label="Guilloché drehen"
+					className="pointer-events-auto block size-full cursor-pointer rounded-full outline-none focus-visible:outline-2 focus-visible:outline-brass min-[1200px]:[clip-path:circle(48%)] motion-safe:transition-colors motion-safe:hover:bg-brass/5 focus-visible:bg-brass/10"
+					onClick={({ currentTarget }) => {
+						if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+							return;
+						const art = currentTarget.querySelector("svg");
+						if (!art || art.getAnimations().length) return;
+						art.animate(
+							{
+								transform: ["rotate(0deg)", "rotate(360deg)"],
+								scale: [1, 1.04, 1],
+							},
+							{ duration: 1550, easing: "cubic-bezier(.36,0,.2,1)" },
+						);
+					}}
 				>
-					<title>Guilloché-Rosette</title>
-					<defs>
-						<radialGradient id="main-watermark-rosette-fade">
-							<stop offset="0" stopColor="white" />
-							<stop offset="0.7" stopColor="white" stopOpacity="0.9" />
-							<stop offset="1" stopColor="white" stopOpacity="0" />
-						</radialGradient>
-						<mask id="main-watermark-rosette-mask">
-							<circle
-								cx="1040"
-								cy="650"
-								r="330"
-								fill="url(#main-watermark-rosette-fade)"
-							/>
-						</mask>
-					</defs>
-					<g
-						mask="url(#main-watermark-rosette-mask)"
-						className="stroke-brand/[0.13] dark:stroke-brand/[0.17]"
-						strokeWidth="0.8"
+					<svg
+						aria-hidden="true"
+						viewBox="720 330 640 640"
+						fill="none"
+						focusable="false"
+						className="size-full max-[1200px]:[&_g]:stroke-2 max-[1200px]:[&_g:first-of-type]:stroke-brand/45 max-[1200px]:[&_g:last-of-type]:stroke-brass/60"
 					>
-						{OUTER_ROSETTE_ANGLES.map((angle) => (
-							<ellipse
-								key={`outer-${angle}`}
-								cx="1040"
-								cy="650"
-								rx="266"
-								ry="102"
-								transform={`rotate(${angle} 1040 650)`}
-							/>
-						))}
-						{MIDDLE_ROSETTE_ANGLES.map((angle) => (
-							<ellipse
-								key={`middle-${angle}`}
-								cx="1040"
-								cy="650"
-								rx="182"
-								ry="60"
-								transform={`rotate(${angle} 1040 650)`}
-							/>
-						))}
-						{INNER_ROSETTE_ANGLES.map((angle) => (
-							<ellipse
-								key={`inner-${angle}`}
-								cx="1040"
-								cy="650"
-								rx="109"
-								ry="35"
-								transform={`rotate(${angle} 1040 650)`}
-							/>
-						))}
-					</g>
-					<g
-						mask="url(#main-watermark-rosette-mask)"
-						className="stroke-brass/[0.16] dark:stroke-brass/[0.21]"
-						strokeWidth="0.9"
-					>
-						{[308, 294, 214, 203, 123].map((radius) => (
-							<circle key={radius} cx="1040" cy="650" r={radius} />
-						))}
-					</g>
-				</svg>
+						<title>Guilloché-Rosette</title>
+						<defs>
+							<radialGradient id="main-watermark-rosette-fade">
+								<stop offset="0" stopColor="white" />
+								<stop offset="0.7" stopColor="white" stopOpacity="0.9" />
+								<stop offset="1" stopColor="white" stopOpacity="0" />
+							</radialGradient>
+							<mask id="main-watermark-rosette-mask">
+								<circle
+									cx="1040"
+									cy="650"
+									r="330"
+									fill="url(#main-watermark-rosette-fade)"
+								/>
+							</mask>
+						</defs>
+						<g
+							mask="url(#main-watermark-rosette-mask)"
+							className="stroke-brand/[0.13] dark:stroke-brand/[0.17]"
+							strokeWidth="0.8"
+						>
+							{OUTER_ROSETTE_ANGLES.map((angle) => (
+								<ellipse
+									key={`outer-${angle}`}
+									cx="1040"
+									cy="650"
+									rx="266"
+									ry="102"
+									transform={`rotate(${angle} 1040 650)`}
+								/>
+							))}
+							{MIDDLE_ROSETTE_ANGLES.map((angle) => (
+								<ellipse
+									key={`middle-${angle}`}
+									cx="1040"
+									cy="650"
+									rx="182"
+									ry="60"
+									transform={`rotate(${angle} 1040 650)`}
+								/>
+							))}
+							{INNER_ROSETTE_ANGLES.map((angle) => (
+								<ellipse
+									key={`inner-${angle}`}
+									cx="1040"
+									cy="650"
+									rx="109"
+									ry="35"
+									transform={`rotate(${angle} 1040 650)`}
+								/>
+							))}
+						</g>
+						<g
+							mask="url(#main-watermark-rosette-mask)"
+							className="stroke-brass/[0.16] dark:stroke-brass/[0.21]"
+							strokeWidth="0.9"
+						>
+							{[308, 294, 214, 203, 123].map((radius) => (
+								<circle key={radius} cx="1040" cy="650" r={radius} />
+							))}
+						</g>
+					</svg>
+				</button>
 			</div>
 		</div>
 	);

@@ -360,6 +360,7 @@ function RegisterEditRow({
 						<Label htmlFor={wgId}>Wechselgeld</Label>
 						<Input
 							id={wgId}
+							data-financial
 							inputMode="decimal"
 							value={draft.wechselgeld_input}
 							onChange={(e) =>

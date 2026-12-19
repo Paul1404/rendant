@@ -12,7 +12,12 @@ export function SanityWarnings({ warnings }: { warnings: SanityWarning[] }) {
 					: "Hinweise vor dem Speichern"
 			}
 		>
-			<CalloutList items={warnings} />
+			<CalloutList
+				items={warnings.map((warning) => ({
+					...warning,
+					financial: warning.id === "wechselgeld-deviation" || undefined,
+				}))}
+			/>
 			<p className="pt-1 text-[11px]">
 				Du kannst trotzdem speichern. Die Hinweise blockieren nichts.
 			</p>

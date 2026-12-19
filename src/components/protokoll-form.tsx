@@ -759,7 +759,9 @@ export function ProtokollForm({
 						? "Tageseinnahmen ohne Kartenzahlung"
 						: "Tageseinnahmen inkl. Kartenzahlung";
 				toast.error(
-					`Summe der USt.-Aufteilung (${formatCent(splitSum)}) muss den ${basisLabel} (${formatCent(umsatzBasisCent)}) entsprechen`,
+					<span
+						data-financial
+					>{`Summe der USt.-Aufteilung (${formatCent(splitSum)}) muss den ${basisLabel} (${formatCent(umsatzBasisCent)}) entsprechen`}</span>,
 				);
 				return;
 			}
@@ -915,7 +917,10 @@ export function ProtokollForm({
 													<span className="block text-[11px]">
 														{r.kassenbezeichnung}
 													</span>
-													<span className="block text-[10px] text-muted-foreground">
+													<span
+														data-financial
+														className="block text-[10px] text-muted-foreground"
+													>
 														Wechselgeld {formatCent(r.wechselgeld_cent)}
 													</span>
 												</button>
@@ -975,6 +980,7 @@ export function ProtokollForm({
 												<div className="flex gap-2">
 													<Input
 														id="new-register-change"
+														data-financial
 														inputMode="decimal"
 														value={newRegisterChange}
 														onChange={(event) =>
@@ -1248,6 +1254,7 @@ export function ProtokollForm({
 													<Label htmlFor={`bet-${i}`}>Betrag EUR</Label>
 													<Input
 														id={`bet-${i}`}
+														data-financial
 														inputMode="decimal"
 														placeholder="0,00"
 														value={a.betrag_input}
@@ -1374,6 +1381,7 @@ export function ProtokollForm({
 									</Label>
 									<Input
 										id="wechselgeld"
+										data-financial
 										inputMode="decimal"
 										value={wechselgeldInput}
 										onFocus={selectOnFocus}
@@ -1427,6 +1435,7 @@ export function ProtokollForm({
 									) : null}
 									<Input
 										id="kartenzahlung"
+										data-financial
 										inputMode="decimal"
 										placeholder="0,00"
 										value={kartenzahlungInput}
@@ -1454,7 +1463,10 @@ export function ProtokollForm({
 										</p>
 									) : null}
 									{sumupHint ? (
-										<p className="text-[11px] text-muted-foreground">
+										<p
+											data-financial
+											className="text-[11px] text-muted-foreground"
+										>
 											SumUp: {sumupHint.anzahl}{" "}
 											{sumupHint.anzahl === 1
 												? "Kartenzahlung"
@@ -1646,6 +1658,7 @@ export function ProtokollForm({
 													<Input
 														id={`umsatz-bet-${i}`}
 														ref={isLast ? lastUmsatzRef : undefined}
+														data-financial
 														inputMode="decimal"
 														placeholder="0,00"
 														value={s.betrag_input}
@@ -1949,6 +1962,7 @@ function DenominationSection({
 						</Label>
 						<Input
 							id={d.key}
+							data-financial
 							type="number"
 							min={0}
 							step={1}

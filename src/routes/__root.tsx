@@ -10,6 +10,7 @@ import {
 import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
 import { ErrorView, NotFoundView } from "@/components/error-states";
+import { privacyScript } from "@/components/financial-privacy";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { Branding } from "@/lib/branding";
@@ -90,6 +91,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 	return (
 		<html lang="de" suppressHydrationWarning>
 			<head>
+				<script>{privacyScript}</script>
 				<HeadContent />
 			</head>
 			<body>

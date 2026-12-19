@@ -647,6 +647,7 @@ function AmountField({
 				<Input
 					id={id}
 					name={id}
+					data-financial
 					inputMode="decimal"
 					value={value}
 					onBlur={onBlur}
@@ -809,7 +810,7 @@ function ComparisonCard({
 									: "bg-destructive/10 text-destructive",
 							)}
 						>
-							<span className="font-medium tabular-nums">
+							<span data-financial className="font-medium tabular-nums">
 								{delta >= 0 ? "+" : ""}
 								{formatCent(delta)}
 							</span>{" "}
@@ -942,7 +943,10 @@ function ComparisonCard({
 										</div>
 										<div className="text-[11px] text-muted-foreground sm:col-span-2 sm:col-start-2">
 											{group.typ === "wiederkehrend" ? (
-												<span className="font-medium text-foreground/70">
+												<span
+													data-financial
+													className="font-medium text-foreground/70"
+												>
 													{year.dates.size}{" "}
 													{year.dates.size === 1 ? "Termin" : "Termine"}
 													{year.dates.size > 0

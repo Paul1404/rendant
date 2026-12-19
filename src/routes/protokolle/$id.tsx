@@ -350,7 +350,10 @@ function ProtokollDetailPage() {
 											}
 										>
 											<TableCell className="font-mono">{d.label}</TableCell>
-											<TableCell className="text-right tabular-nums">
+											<TableCell
+												data-financial
+												className="text-right tabular-nums"
+											>
 												{count}
 											</TableCell>
 											<TableCell className="text-right">
@@ -497,13 +500,13 @@ function ProtokollDetailPage() {
 										className="flex flex-wrap items-center gap-x-3 tabular-nums"
 									>
 										<span>{formatDateDe(t.datum)}</span>
-										<span>
+										<span data-financial>
 											{t.anzahl} {t.anzahl === 1 ? "Zahlung" : "Zahlungen"}
 											{t.erstattet_cent > 0
 												? `, ${formatCent(t.erstattet_cent)} erstattet`
 												: ""}
 										</span>
-										<span className="ml-auto text-foreground">
+										<span data-financial className="ml-auto text-foreground">
 											{formatCent(t.kartenzahlung_cent)}
 										</span>
 									</li>

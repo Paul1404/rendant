@@ -127,7 +127,11 @@ export function SumupOpenDays({ canCreate = false }: { canCreate?: boolean }) {
 						<div className="space-y-2">
 							<Callout
 								tone="warning"
-								title={`${offen.length} ${offen.length === 1 ? "Tag" : "Tage"} ohne Protokoll, zusammen ${formatCent(offenCent)}`}
+								title={
+									<span
+										data-financial
+									>{`${offen.length} ${offen.length === 1 ? "Tag" : "Tage"} ohne Protokoll, zusammen ${formatCent(offenCent)}`}</span>
+								}
 							>
 								Beim Erfassen des Protokolls "Aus SumUp übernehmen" wählen und
 								den Tag anhaken. Ein Tag, der zu einem bereits erfassten
@@ -146,7 +150,7 @@ export function SumupOpenDays({ canCreate = false }: { canCreate?: boolean }) {
 										<span className="text-xs text-muted-foreground">
 											{d.anzahl} {d.anzahl === 1 ? "Zahlung" : "Zahlungen"}
 										</span>
-										<span className="ml-auto">
+										<span data-financial className="ml-auto">
 											{formatCent(d.kartenzahlung_cent)}
 										</span>
 									</li>

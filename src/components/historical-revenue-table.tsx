@@ -587,10 +587,12 @@ export function HistoricalRevenueDetailDialog({
 								value={formatDateDe(detail.anlass_datum)}
 							/>
 							<DetailValue
+								financial
 								label="Umsatz"
 								value={formatCent(detail.umsatz_cent)}
 							/>
 							<DetailValue
+								financial
 								label="Ergebnis"
 								value={formatCent(detail.umsatz_cent - detail.ausgaben_cent)}
 							/>
@@ -738,7 +740,7 @@ function CorrectionForm({
 		>
 			<div className="rounded-xl border border-primary/20 bg-primary/[0.03] p-4">
 				<p className="font-medium">Vorher</p>
-				<p className="mt-1 text-xs text-muted-foreground">
+				<p data-financial className="mt-1 text-xs text-muted-foreground">
 					{detail.anlass} · {formatCent(detail.umsatz_cent)} Umsatz ·{" "}
 					{formatCent(detail.ausgaben_cent)} Ausgaben
 				</p>
@@ -800,6 +802,7 @@ function CorrectionForm({
 							<Label htmlFor="historical-correction-revenue">Umsatz EUR</Label>
 							<Input
 								id="historical-correction-revenue"
+								data-financial
 								inputMode="decimal"
 								value={field.state.value}
 								onChange={(event) => field.handleChange(event.target.value)}
@@ -815,6 +818,7 @@ function CorrectionForm({
 							</Label>
 							<Input
 								id="historical-correction-expenses"
+								data-financial
 								inputMode="decimal"
 								value={field.state.value}
 								onChange={(event) => field.handleChange(event.target.value)}
@@ -950,13 +954,23 @@ function HistoricalCancelButton({
 	);
 }
 
-function DetailValue({ label, value }: { label: string; value: string }) {
+function DetailValue({
+	label,
+	value,
+	financial,
+}: {
+	label: string;
+	value: string;
+	financial?: boolean;
+}) {
 	return (
 		<div>
 			<p className="text-[11px] uppercase tracking-wide text-muted-foreground">
 				{label}
 			</p>
-			<p className="mt-0.5 font-medium">{value}</p>
+			<p data-financial={financial} className="mt-0.5 font-medium">
+				{value}
+			</p>
 		</div>
 	);
 }
@@ -984,18 +998,22 @@ function SourceAccountingEvidence({ source }: { source: HistoricalSource }) {
 					value={source.countedBy ?? "Nicht angegeben"}
 				/>
 				<DetailValue
+					financial
 					label="Wechselgeld"
 					value={moneyOrUnknown(source.openingCent)}
 				/>
 				<DetailValue
+					financial
 					label="Bargeldumsatz"
 					value={moneyOrUnknown(source.cashRevenueCent)}
 				/>
 				<DetailValue
+					financial
 					label="Kartenzahlung"
 					value={moneyOrUnknown(source.cardCent)}
 				/>
 				<DetailValue
+					financial
 					label="Gezählter Bestand"
 					value={moneyOrUnknown(source.countedCent)}
 				/>
@@ -1005,7 +1023,11 @@ function SourceAccountingEvidence({ source }: { source: HistoricalSource }) {
 					<p className="font-medium">Umsatzsteuer-Aufteilung</p>
 					<div className="mt-1 flex flex-wrap gap-1.5">
 						{source.vat.map((row) => (
-							<Badge key={row.ust_basis_punkte} variant="outline">
+							<Badge
+								data-financial
+								key={row.ust_basis_punkte}
+								variant="outline"
+							>
 								{(row.ust_basis_punkte / 100).toLocaleString("de-DE")} %:{" "}
 								{formatCent(row.betrag_cent)}
 							</Badge>

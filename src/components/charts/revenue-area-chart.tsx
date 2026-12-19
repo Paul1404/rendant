@@ -218,7 +218,7 @@ export function RevenueAreaChart({
 	});
 
 	return (
-		<div className="w-full">
+		<div data-financial className="w-full">
 			<div className="relative h-48 w-full pt-2 pb-7 pl-14 pr-2">
 				{/* Plot area: paths stretch to fill; overlays positioned by %. */}
 				<div className="relative h-full w-full">
