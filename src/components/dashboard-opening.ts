@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef } from "react";
 
-const traceStart = 260;
-const traceDuration = 820;
-const accent = "color-mix(in srgb, var(--primary) 20%, transparent)";
+const traceStart = 610;
+const traceDuration = 1450;
+const accent = "color-mix(in srgb, var(--primary) 12%, transparent)";
 
 // Own the timeline on the route, above the keyed period and chart controls.
 export function useDashboardOpening() {
@@ -29,39 +29,40 @@ export function useDashboardOpening() {
 					}),
 				);
 		}
-		const settle = "cubic-bezier(.16,.8,.25,1)";
+		const settle = "cubic-bezier(.22,.61,.32,1)";
 		const mark = document.querySelector("header [data-register-mark]");
 		mark?.querySelectorAll("path").forEach((stroke, i) => {
+			const length = stroke.getTotalLength();
 			play(
 				stroke,
 				{
-					strokeDasharray: ["100 100", "100 100"],
-					strokeDashoffset: [100, 0],
+					strokeDasharray: [length, length],
+					strokeDashoffset: [length, 0],
 				},
-				i * 95,
-				235,
-				"ease-in",
+				i * 185,
+				450,
+				"ease-in-out",
 			);
 		});
 		play(
 			mark,
-			{ filter: ["none", "drop-shadow(0 0 6px var(--nav-accent))", "none"] },
-			90,
-			620,
+			{ filter: ["none", "drop-shadow(0 0 4px var(--nav-accent))", "none"] },
+			160,
+			1050,
 		);
 
 		const sheet = {
-			opacity: [0.25, 1],
+			opacity: [0.4, 1],
 			transform: [
-				"perspective(950px) translateY(32px) rotateX(-10deg) rotateY(5deg) scale(.94)",
+				"perspective(950px) translateY(18px) rotateX(-5deg) rotateY(2deg) scale(.975)",
 				"none",
 			],
 		};
 		root.querySelectorAll("[data-kpi]").forEach((card, i) => {
-			const delay = 95 + i * 75;
-			play(card, sheet, delay, 650, settle);
+			const delay = 220 + i * 125;
+			play(card, sheet, delay, 1050, settle);
 			const glint =
-				"linear-gradient(110deg, transparent 38%, #d3ac5724 46%, #fff9db80 50%, #d3ac571a 52%, transparent 62%)";
+				"linear-gradient(110deg, transparent 38%, #d3ac5718 46%, #fff9db45 50%, #d3ac571a 52%, transparent 62%)";
 			play(
 				card,
 				{
@@ -69,8 +70,8 @@ export function useDashboardOpening() {
 					backgroundSize: ["300% 100%", "300% 100%"],
 					backgroundPosition: ["100% 0", "0% 0"],
 				},
-				delay + 70,
-				600,
+				delay + 120,
+				1050,
 				"ease-in-out",
 			);
 		});
@@ -79,19 +80,19 @@ export function useDashboardOpening() {
 			{
 				opacity: [0.5, 1],
 				transform: [
-					"perspective(1200px) translateY(20px) rotateX(-5deg) scale(.98)",
+					"perspective(1200px) translateY(12px) rotateX(-3deg) scale(.99)",
 					"none",
 				],
 			},
-			180,
-			640,
+			440,
+			1050,
 			settle,
 		);
 		play(
 			root.querySelector("[data-ledger]"),
-			{ opacity: [0.5, 1], translate: ["0 14px", "0 0"] },
-			260,
-			530,
+			{ opacity: [0.5, 1], translate: ["0 10px", "0 0"] },
+			600,
+			900,
 			settle,
 		);
 
@@ -106,7 +107,7 @@ export function useDashboardOpening() {
 			);
 			play(
 				plot.querySelector("[data-pen]"),
-				{ translate: ["0%", "100%"], opacity: [0, 0.75, 0.75, 0.75, 0] },
+				{ translate: ["0%", "100%"], opacity: [0, 0.45, 0.45, 0.45, 0] },
 				traceStart,
 				traceDuration,
 			);
@@ -116,7 +117,7 @@ export function useDashboardOpening() {
 					dot,
 					{
 						opacity: [0, 1, 1],
-						scale: [0, 1.45, 1],
+						scale: [0, 1.15, 1],
 						boxShadow: [
 							`0 0 0 0 ${accent}`,
 							`0 0 0 5px ${accent}`,
@@ -124,7 +125,7 @@ export function useDashboardOpening() {
 						],
 					},
 					delay,
-					340,
+					440,
 					"ease-out",
 				);
 			}

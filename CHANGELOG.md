@@ -3,6 +3,10 @@
 Alle nennenswerten Änderungen an diesem Projekt. Neueste zuerst. Die Version
 hier entspricht `package.json` und der Versionsmarke in der App.
 
+## 1.64.4 - 2026-12-19
+
+- Die Startseite öffnet sich ruhiger. Logo, Kennzahlen und Umsatzkurve erscheinen mit etwas mehr Abstand.
+
 ## 1.64.3 - 2026-12-19
 
 - Beim Öffnen der Startseite zeichnen sich das Rendant-Logo und die Umsatzkurve auf, während die Kennzahlen einblenden. Bei reduzierter Bewegung entfällt die Animation.
