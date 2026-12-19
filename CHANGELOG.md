@@ -3,6 +3,10 @@
 Alle nennenswerten Änderungen an diesem Projekt. Neueste zuerst. Die Version
 hier entspricht `package.json` und der Versionsmarke in der App.
 
+## 1.64.5 - 2026-12-19
+
+- Beim Öffnen der Startseite dreht sich das Wasserzeichen ins Bild. Seine Linien zeichnen sich in Gold ab und verblassen zum vertrauten Muster.
+
 ## 1.64.4 - 2026-12-19
 
 - Die Startseite öffnet sich ruhiger. Logo, Kennzahlen und Umsatzkurve erscheinen mit etwas mehr Abstand.
