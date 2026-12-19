@@ -221,7 +221,7 @@ export function RevenueAreaChart({
 		<div className="w-full">
 			<div className="relative h-48 w-full pt-2 pb-7 pl-14 pr-2">
 				{/* Plot area: paths stretch to fill; overlays positioned by %. */}
-				<div className="relative h-full w-full">
+				<div data-plot className="relative h-full w-full">
 					{/* Y-axis tick labels (HTML, crisp). */}
 					{ticks.map((tick) => (
 						<span
@@ -289,6 +289,13 @@ export function RevenueAreaChart({
 						)}
 					</svg>
 
+					<span
+						aria-hidden="true"
+						data-pen
+						className="pointer-events-none absolute inset-0 opacity-0"
+					>
+						<span className="block h-full w-px bg-primary shadow-[0_0_12px_2px_var(--primary)]" />
+					</span>
 					{/* Data points + hover tooltips (HTML, perfectly round). */}
 					{points.map((p, i) => {
 						const left = xFrac(i) * 100;
@@ -336,6 +343,7 @@ export function RevenueAreaChart({
 												? "absolute left-1/2 size-[10px] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-primary"
 												: "absolute left-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-primary opacity-80"
 										}
+										data-point={left / 100}
 										style={{ top: `${top.toFixed(3)}%` }}
 									/>
 								) : null}

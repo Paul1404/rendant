@@ -2,6 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Plus, Receipt, SearchX } from "lucide-react";
 import { useContributions } from "@/components/club-income";
+import { useDashboardOpening } from "@/components/dashboard-opening";
 import { FinanceOverview } from "@/components/dashboard-stats";
 import { DashboardToolbar } from "@/components/dashboard-toolbar";
 import { PageHeader } from "@/components/page-header";
@@ -93,6 +94,7 @@ export const Route = createFileRoute("/protokolle/")({
 });
 
 function ProtokolleListPage() {
+	const dashboard = useDashboardOpening();
 	const search = Route.useSearch();
 	const { user } = Route.useRouteContext();
 	const canCreate = hasPermission(user, "protocols.create");
@@ -160,7 +162,7 @@ function ProtokolleListPage() {
 		.reduce((s, p) => s + revenueOf(p), 0);
 
 	return (
-		<div className="space-y-8">
+		<div ref={dashboard} className="space-y-8">
 			<PageHeader
 				eyebrow="Buchhaltung"
 				title="Kassenzählprotokolle"
@@ -221,7 +223,7 @@ function ProtokolleListPage() {
 			) : null}
 
 			{hasAnyData ? (
-				<div className="space-y-4">
+				<div data-ledger className="space-y-4">
 					<DashboardToolbar
 						initialQuery={query}
 						initialRange={timeRange}

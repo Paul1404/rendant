@@ -10,6 +10,7 @@ type Props = {
 function RegisterMark({ compact = false }: { compact?: boolean }) {
 	return (
 		<svg
+			data-register-mark
 			viewBox="0 0 96 96"
 			fill="none"
 			aria-hidden="true"

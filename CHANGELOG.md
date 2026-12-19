@@ -3,6 +3,10 @@
 Alle nennenswerten Änderungen an diesem Projekt. Neueste zuerst. Die Version
 hier entspricht `package.json` und der Versionsmarke in der App.
 
+## 1.64.3 - 2026-12-19
+
+- Beim Öffnen der Startseite zeichnen sich das Rendant-Logo und die Umsatzkurve auf, während die Kennzahlen einblenden. Bei reduzierter Bewegung entfällt die Animation.
+
 ## 1.64.2 - 2026-12-18
 
 - Auf der Startseite sehen Vorstand und Administration des SVU die Jahreseinnahmen einschließlich bezahlter Mitgliedsbeiträge. Der Beitragsanteil steht direkt unter der Gesamtsumme.
