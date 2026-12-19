@@ -60,7 +60,7 @@ export function BrandLockup({
 		<div className={cn("flex items-center gap-3 text-foreground", className)}>
 			<span
 				className={cn(
-					"inline-flex h-9 w-9 shrink-0 items-center justify-center",
+					"inline-flex h-9 w-9 shrink-0 items-center justify-center transform-gpu [contain:paint]",
 					markColor,
 				)}
 			>
