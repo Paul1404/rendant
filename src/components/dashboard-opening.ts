@@ -48,7 +48,7 @@ export function useDashboardOpening() {
 		const rosette = document.querySelector<HTMLElement>("[data-rosette]");
 		if (rosette?.getClientRects().length) {
 			const arrival = 2250;
-			const duration = arrival + 9000;
+			const duration = arrival + 2700;
 			play(
 				rosette,
 				{ translate: ["calc(-100vw - 75%) -80px", "0px 0px"] },
@@ -56,15 +56,15 @@ export function useDashboardOpening() {
 				arrival,
 				"cubic-bezier(.3,.08,.2,1)",
 			);
-			// Match angular speed at arrival, then coast for two turns.
+			// Match angular speed at arrival, then coast for one turn.
 			play(
 				rosette,
 				{
-					transform: ["rotate(-300deg)", "rotate(0deg)", "rotate(720deg)"],
+					transform: ["rotate(-300deg)", "rotate(0deg)", "rotate(360deg)"],
 					offset: [0, arrival / duration, 1],
 					easing: [
 						"cubic-bezier(.3,0,.6,.52)",
-						"cubic-bezier(.333,.666,.667,1)",
+						"cubic-bezier(.25,.3,.85,1)",
 						"linear",
 					],
 				},

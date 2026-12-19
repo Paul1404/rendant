@@ -3,6 +3,10 @@
 Alle nennenswerten Änderungen an diesem Projekt. Neueste zuerst. Die Version
 hier entspricht `package.json` und der Versionsmarke in der App.
 
+## 1.64.10 - 2026-12-19
+
+- Das Wasserzeichen kommt nach einer letzten Umdrehung zur Ruhe. Die übrigen Animationen behalten ihr Tempo.
+
 ## 1.64.9 - 2026-12-19
 
 - Die Animationen auf der Startseite laufen langsamer. Das Wasserzeichen dreht sich an seinem Platz noch zweimal und kommt sanft zur Ruhe.
