@@ -3,6 +3,10 @@
 Alle nennenswerten Änderungen an diesem Projekt. Neueste zuerst. Die Version
 hier entspricht `package.json` und der Versionsmarke in der App.
 
+## 1.64.6 - 2026-12-19
+
+- Das Wasserzeichen gleitet beim Öffnen direkt an seinen Platz und bleibt dort stehen. Die Lichteffekte entfallen.
+
 ## 1.64.5 - 2026-12-19
 
 - Beim Öffnen der Startseite dreht sich das Wasserzeichen ins Bild. Seine Linien zeichnen sich in Gold ab und verblassen zum vertrauten Muster.

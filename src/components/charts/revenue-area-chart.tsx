@@ -289,13 +289,6 @@ export function RevenueAreaChart({
 						)}
 					</svg>
 
-					<span
-						aria-hidden="true"
-						data-pen
-						className="pointer-events-none absolute inset-0 opacity-0"
-					>
-						<span className="block h-full w-px bg-primary shadow-[0_0_12px_2px_var(--primary)]" />
-					</span>
 					{/* Data points + hover tooltips (HTML, perfectly round). */}
 					{points.map((p, i) => {
 						const left = xFrac(i) * 100;

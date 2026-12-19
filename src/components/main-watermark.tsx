@@ -19,13 +19,13 @@ export function MainWatermark() {
 	return (
 		<div
 			aria-hidden="true"
-			className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+			className="pointer-events-none fixed inset-0 z-0 hidden overflow-hidden min-[900px]:block"
 		>
 			<svg
 				viewBox="0 0 1200 900"
 				fill="none"
 				focusable="false"
-				className="hidden min-[900px]:block fixed top-16 h-[56rem] w-[75rem] max-w-none overflow-visible"
+				className="fixed top-16 h-[56rem] w-[75rem] max-w-none overflow-visible"
 				style={{
 					// Keep the large rosette in the unused right gutter. On ultra-wide
 					// screens the cap lets it fade beyond the viewport instead of exposing
@@ -103,36 +103,14 @@ export function MainWatermark() {
 					))}
 				</g>
 
-				<g
-					data-watermark-seal
-					mask="url(#main-watermark-rosette-mask)"
-					className="stroke-brand/[0.13] dark:stroke-brand/[0.17]"
-					strokeWidth="0.8"
-				>
-					<use href="#seal-lines" />
-				</g>
-				<g
-					data-watermark-seal
-					mask="url(#main-watermark-rosette-mask)"
-					className="stroke-brass/[0.16] dark:stroke-brass/[0.21]"
-					strokeWidth="0.9"
-				>
-					<use href="#seal-rings" />
-				</g>
-			</svg>
-			<svg
-				data-foil
-				viewBox="720 330 640 640"
-				fill="none"
-				focusable="false"
-				className="absolute opacity-0 size-[640px] max-w-none top-[394px] right-[calc(min(16rem,max(0px,25vw_-_18rem))_-_10rem)] max-[1380px]:size-[172px] max-[1380px]:top-[95px] max-[1380px]:right-[-34px] max-[600px]:size-[132px] max-[600px]:top-[97px] max-[365px]:right-[-46px] max-[600px]:right-[-20px]"
-			>
-				<title>Goldprägung</title>
-				<defs>
-					<g id="seal-lines">
+				<g data-rosette style={{ transformOrigin: "1040px 650px" }}>
+					<g
+						mask="url(#main-watermark-rosette-mask)"
+						className="stroke-brand/[0.13] dark:stroke-brand/[0.17]"
+						strokeWidth="0.8"
+					>
 						{OUTER_ROSETTE_ANGLES.map((angle) => (
 							<ellipse
-								pathLength="1"
 								key={`outer-${angle}`}
 								cx="1040"
 								cy="650"
@@ -143,7 +121,6 @@ export function MainWatermark() {
 						))}
 						{MIDDLE_ROSETTE_ANGLES.map((angle) => (
 							<ellipse
-								pathLength="1"
 								key={`middle-${angle}`}
 								cx="1040"
 								cy="650"
@@ -154,7 +131,6 @@ export function MainWatermark() {
 						))}
 						{INNER_ROSETTE_ANGLES.map((angle) => (
 							<ellipse
-								pathLength="1"
 								key={`inner-${angle}`}
 								cx="1040"
 								cy="650"
@@ -164,53 +140,15 @@ export function MainWatermark() {
 							/>
 						))}
 					</g>
-					<g id="seal-rings">
+					<g
+						mask="url(#main-watermark-rosette-mask)"
+						className="stroke-brass/[0.16] dark:stroke-brass/[0.21]"
+						strokeWidth="0.9"
+					>
 						{[308, 294, 214, 203, 123].map((radius) => (
-							<circle
-								pathLength="1"
-								key={radius}
-								cx="1040"
-								cy="650"
-								r={radius}
-							/>
+							<circle key={radius} cx="1040" cy="650" r={radius} />
 						))}
 					</g>
-					<g id="seal-die">
-						<use href="#seal-lines" />
-						<use href="#seal-rings" strokeWidth="2.8" />
-					</g>
-					<linearGradient id="seal-gold" x1="0" y1="0" x2="1" y2=".45">
-						<stop stopColor="#754014" />
-						<stop offset=".25" stopColor="#ebbf62" />
-						<stop offset=".46" stopColor="#96601e" />
-						<stop offset=".69" stopColor="#ffdc84" />
-						<stop offset="1" stopColor="#925218" />
-					</linearGradient>
-				</defs>
-				<use
-					data-relief
-					href="#seal-die"
-					stroke="#57320e"
-					opacity=".48"
-					strokeWidth="1.6"
-				/>
-				<use data-bevel href="#seal-die" stroke="#fffdf2" strokeWidth="2.5" />
-				<use
-					href="#seal-die"
-					stroke="url(#seal-gold)"
-					strokeWidth="1.8"
-					className="max-[1380px]:[stroke-width:3.4]"
-				/>
-				<g
-					data-rake
-					style={{
-						maskImage:
-							"linear-gradient(116deg, transparent 35%, #0005 44%, black 48%, black 50%, #0004 52%, transparent 56%)",
-						maskSize: "300% 100%",
-					}}
-				>
-					<use href="#seal-die" stroke="#ffc23c" strokeWidth="7" />
-					<use href="#seal-die" stroke="#fffef2" strokeWidth="4" />
 				</g>
 			</svg>
 		</div>

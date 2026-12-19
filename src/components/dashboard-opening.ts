@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef } from "react";
 
 const traceStart = 610;
 const traceDuration = 1450;
-const accent = "color-mix(in srgb, var(--primary) 12%, transparent)";
 
 // Own the timeline on the route, above the keyed period and chart controls.
 export function useDashboardOpening() {
@@ -44,76 +43,41 @@ export function useDashboardOpening() {
 				"ease-in-out",
 			);
 		});
-		play(
-			mark,
-			{ filter: ["none", "drop-shadow(0 0 4px var(--nav-accent))", "none"] },
-			160,
-			1050,
-		);
 
-		const foil = document.querySelector("[data-foil]");
-		if (foil) {
-			// Share the engraved paths with the resting watermark, but only
-			// reveal the stationary impression once the moving seal has landed.
-			for (const seal of document.querySelectorAll("[data-watermark-seal]")) {
-				play(seal, { opacity: [0, 1] }, 1510, 600);
-			}
-			const draw = {
-				strokeDasharray: ["1 1", "1 1"],
-				strokeDashoffset: [1, 0],
-			};
-			foil.querySelectorAll("ellipse, circle").forEach((line, i) => {
-				play(line, draw, 90 + i * 14, 980, "ease-in-out");
-			});
-			document.querySelectorAll("[data-ribbon] path").forEach((strand, i) => {
-				play(strand, draw, 80 + i * 38, 1350, "ease-in-out");
-			});
+		// Move the permanent artwork in its own coordinate system. The last
+		// frame is the SVG's native position at every viewport width.
+		const rosette = document.querySelector<SVGGElement>("[data-rosette]");
+		if (rosette?.getClientRects().length) {
 			play(
-				foil,
+				rosette,
 				{
-					opacity: [0, 0.9, 1, 1, 0],
 					transform: [
-						"translate(80%, -24%) rotate(-85deg) scale(.5)",
-						"translate(14%, -29%) rotate(-42deg) scale(.76)",
-						"translate(-3%, -4%) rotate(4deg) scale(1.03)",
-						"translate(0%, 0%) rotate(0deg) scale(1)",
-						"translate(0%, 0%) rotate(0deg) scale(1)",
-					],
-					offset: [0, 0.32, 0.58, 0.74, 1],
-					easing: [
-						"ease-in",
-						"ease-out",
-						"ease-in-out",
-						"ease-in-out",
-						"linear",
+						"translate(240px, -100px) rotate(-52deg)",
+						"translate(0px, 0px) rotate(0deg)",
 					],
 				},
 				0,
-				2400,
+				2250,
+				"cubic-bezier(.22,.55,.18,1)",
 			);
-			for (const [part, lift] of [
-				["relief", "3px 5px"],
-				["bevel", "-1px -2px"],
-			] as const) {
+			for (const layer of rosette.querySelectorAll("g")) {
 				play(
-					foil.querySelector(`[data-${part}]`),
-					{
-						translate: ["0 0", lift, lift, "0 0"],
-						offset: [0, 0.32, 0.78, 1],
-					},
-					80,
-					1656,
+					layer,
+					{ strokeWidth: ["1.8px", getComputedStyle(layer).strokeWidth] },
+					450,
+					1800,
 					"ease-in-out",
 				);
 			}
-			play(
-				foil.querySelector("[data-rake]"),
-				{
-					maskPosition: ["0% 0", "100% 0"],
-				},
-				890,
-				1170,
-			);
+			document.querySelectorAll("[data-ribbon] path").forEach((strand, i) => {
+				play(
+					strand,
+					{ strokeDasharray: ["1 1", "1 1"], strokeDashoffset: [1, 0] },
+					80 + i * 38,
+					1350,
+					"ease-in-out",
+				);
+			});
 		}
 
 		const sheet = {
@@ -126,19 +90,6 @@ export function useDashboardOpening() {
 		root.querySelectorAll("[data-kpi]").forEach((card, i) => {
 			const delay = 220 + i * 125;
 			play(card, sheet, delay, 1050, settle);
-			play(
-				card,
-				{
-					boxShadow: [
-						"0 1px 3px #0001, inset 0 0 0 transparent",
-						"0 3px 10px #8a531620, inset -2px 2px 0 #e7b958bb",
-						"0 1px 3px #0001, inset 1px 1px 0 transparent",
-					],
-				},
-				1510 + (3 - i) * 125,
-				610,
-				"ease-in-out",
-			);
 		});
 		play(
 			root.querySelector("[data-trend]"),
@@ -163,16 +114,10 @@ export function useDashboardOpening() {
 
 		const plot = root.querySelector("[data-plot]");
 		if (plot) {
-			// Reveal by x coordinate so the pen and dots stay aligned at every aspect ratio.
+			// Reveal by x coordinate so the curve and dots stay aligned at every aspect ratio.
 			play(
 				plot.querySelector("svg"),
 				{ clipPath: ["inset(-10% 100% -10% -2%)", "inset(-10% 0% -10% -2%)"] },
-				traceStart,
-				traceDuration,
-			);
-			play(
-				plot.querySelector("[data-pen]"),
-				{ translate: ["0%", "100%"], opacity: [0, 0.45, 0.45, 0.45, 0] },
 				traceStart,
 				traceDuration,
 			);
@@ -181,13 +126,8 @@ export function useDashboardOpening() {
 				play(
 					dot,
 					{
-						opacity: [0, 1, 1],
-						scale: [0, 1.15, 1],
-						boxShadow: [
-							`0 0 0 0 ${accent}`,
-							`0 0 0 5px ${accent}`,
-							"0 0 0 9px transparent",
-						],
+						opacity: [0, 1],
+						scale: [0.6, 1],
 					},
 					delay,
 					440,
