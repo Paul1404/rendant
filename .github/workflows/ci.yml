@@ -88,18 +88,21 @@ jobs:
       - name: Apply production migrations
         run: bun run db:migrate:prod
 
-      - name: Run PostgreSQL integration tests
-        run: bun run test:integration
-        env:
-          DATABASE_QUERY_TIMEOUT_MS: 1000
+      - name: Build production image alongside PostgreSQL integration tests
+        shell: bash
+        run: |
+          docker build --tag rendant-ci . &
+          build_pid=$!
+          test_status=0
+          DATABASE_QUERY_TIMEOUT_MS=1000 bun run test:integration || test_status=$?
+          wait "$build_pid"
+          exit "$test_status"
 
       - name: Rehearse portable database recovery
         run: |
-          export PATH="$(pg_config --bindir):$PATH"
+          pg_bin=$(pg_config --bindir)
+          export PATH="$pg_bin:$PATH"
           scripts/test-postgres-restore.sh
-
-      - name: Build production image
-        run: docker build --tag rendant-ci .
 
       - name: Verify image migrations
         run: >-
