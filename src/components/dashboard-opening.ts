@@ -52,13 +52,13 @@ export function useDashboardOpening() {
 				rosette,
 				{
 					transform: [
-						"translate(240px, -100px) rotate(-52deg)",
+						"translate(calc(-100vw - 500px), -80px) rotate(-105deg)",
 						"translate(0px, 0px) rotate(0deg)",
 					],
 				},
 				0,
 				2250,
-				"cubic-bezier(.22,.55,.18,1)",
+				"cubic-bezier(.3,.08,.2,1)",
 			);
 			for (const layer of rosette.querySelectorAll("g")) {
 				play(

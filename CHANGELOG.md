@@ -3,6 +3,10 @@
 Alle nennenswerten Änderungen an diesem Projekt. Neueste zuerst. Die Version
 hier entspricht `package.json` und der Versionsmarke in der App.
 
+## 1.64.7 - 2026-12-19
+
+- Beim Öffnen der Startseite gleitet das Wasserzeichen von links ins Bild, ohne vorher kurz an seiner Endposition zu erscheinen.
+
 ## 1.64.6 - 2026-12-19
 
 - Das Wasserzeichen gleitet beim Öffnen direkt an seinen Platz und bleibt dort stehen. Die Lichteffekte entfallen.

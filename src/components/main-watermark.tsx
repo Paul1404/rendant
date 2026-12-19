@@ -1,3 +1,6 @@
+import { useRouterState } from "@tanstack/react-router";
+import { useLayoutEffect, useState } from "react";
+
 const OUTER_ROSETTE_ANGLES = Array.from(
 	{ length: 12 },
 	(_, index) => index * 15,
@@ -16,10 +19,18 @@ const RIBBON_PATH =
 	"M0 48Q15 20 30 48Q45 20 60 48Q75 20 90 48Q105 20 120 48Q135 20 150 48Q165 20 180 48Q195 20 210 48Q225 20 240 48Q255 20 270 48Q285 20 300 48Q315 20 330 48Q345 20 360 48Q375 20 390 48Q405 20 420 48Q435 20 450 48Q465 20 480 48";
 
 export function MainWatermark() {
+	// Keep the server-rendered artwork off the page until the dashboard
+	// has installed its first animation frame.
+	const dashboard = useRouterState({
+		select: (state) => /^\/protokolle\/?$/.test(state.location.pathname),
+	});
+	const [pending, setPending] = useState(dashboard);
+	useLayoutEffect(() => setPending(false), []);
 	return (
 		<div
 			aria-hidden="true"
-			className="pointer-events-none fixed inset-0 z-0 hidden overflow-hidden min-[900px]:block"
+			data-pending={pending || undefined}
+			className="motion-safe:data-pending:invisible pointer-events-none fixed inset-0 z-0 hidden overflow-hidden min-[900px]:block"
 		>
 			<svg
 				viewBox="0 0 1200 900"
