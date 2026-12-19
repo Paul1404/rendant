@@ -223,7 +223,7 @@ function ProtokolleListPage() {
 			) : null}
 
 			{hasAnyData ? (
-				<div data-ledger className="space-y-4">
+				<div className="space-y-4">
 					<DashboardToolbar
 						initialQuery={query}
 						initialRange={timeRange}

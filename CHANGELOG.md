@@ -3,6 +3,10 @@
 Alle nennenswerten Änderungen an diesem Projekt. Neueste zuerst. Die Version
 hier entspricht `package.json` und der Versionsmarke in der App.
 
+## 1.64.8 - 2026-12-19
+
+- Das Wasserzeichen dreht sich beim Einblenden weiter. Die Umsatzkurve erscheint in einem Zug, die Belegliste ist sofort sichtbar.
+
 ## 1.64.7 - 2026-12-19
 
 - Beim Öffnen der Startseite gleitet das Wasserzeichen von links ins Bild, ohne vorher kurz an seiner Endposition zu erscheinen.

@@ -279,7 +279,11 @@ update the appropriate canonical documentation in the same change.
 - Production runs on Vertex RKE2 through Fleet. Main CI and security scanning
   gate publication of the GHCR image; the verified digest is promoted to Fleet.
 - A Kubernetes init container runs Drizzle migrations before the app starts.
-  PostgreSQL uses Longhorn and private documents use Garage. Keep the tenant
+  During rolling deployments the previous app serves traffic until the new pod
+  passes readiness. Migrations must remain compatible with that running version.
+  Verify both club hosts through the handoff, including the assets referenced
+  by each login page.
+- PostgreSQL uses Longhorn and private documents use Garage. Keep the tenant
   isolation role and permissions intact. Runtime values are provisioned outside Git.
 - Railway configuration is historical. Do not operate it as production.
 - Schema changes that add a required column to a populated table need add

@@ -44,40 +44,27 @@ export function useDashboardOpening() {
 			);
 		});
 
-		// Move the permanent artwork in its own coordinate system. The last
-		// frame is the SVG's native position at every viewport width.
-		const rosette = document.querySelector<SVGGElement>("[data-rosette]");
+		const rosette = document.querySelector<HTMLElement>("[data-rosette]");
 		if (rosette?.getClientRects().length) {
 			play(
 				rosette,
 				{
 					transform: [
-						"translate(calc(-100vw - 500px), -80px) rotate(-105deg)",
-						"translate(0px, 0px) rotate(0deg)",
+						"translate3d(calc(-100vw - 75%), -80px, 0) rotate(-300deg)",
+						"translate3d(0, 0, 0) rotate(0deg)",
 					],
 				},
 				0,
 				2250,
 				"cubic-bezier(.3,.08,.2,1)",
 			);
-			for (const layer of rosette.querySelectorAll("g")) {
-				play(
-					layer,
-					{ strokeWidth: ["1.8px", getComputedStyle(layer).strokeWidth] },
-					450,
-					1800,
-					"ease-in-out",
-				);
-			}
-			document.querySelectorAll("[data-ribbon] path").forEach((strand, i) => {
-				play(
-					strand,
-					{ strokeDasharray: ["1 1", "1 1"], strokeDashoffset: [1, 0] },
-					80 + i * 38,
-					1350,
-					"ease-in-out",
-				);
-			});
+			play(
+				document.querySelector("[data-ribbon]"),
+				{ opacity: [0, 1] },
+				180,
+				1450,
+				"ease-in-out",
+			);
 		}
 
 		const sheet = {
@@ -104,37 +91,13 @@ export function useDashboardOpening() {
 			1050,
 			settle,
 		);
+		// Reveal the curve and its points together with one composited slide.
 		play(
-			root.querySelector("[data-ledger]"),
-			{ opacity: [0.5, 1], translate: ["0 10px", "0 0"] },
-			600,
-			900,
-			settle,
+			root.querySelector("[data-chart-cover]"),
+			{ translate: ["0%", "100%"] },
+			traceStart,
+			traceDuration,
 		);
-
-		const plot = root.querySelector("[data-plot]");
-		if (plot) {
-			// Reveal by x coordinate so the curve and dots stay aligned at every aspect ratio.
-			play(
-				plot.querySelector("svg"),
-				{ clipPath: ["inset(-10% 100% -10% -2%)", "inset(-10% 0% -10% -2%)"] },
-				traceStart,
-				traceDuration,
-			);
-			for (const dot of plot.querySelectorAll<HTMLElement>("[data-point]")) {
-				const delay = traceStart + Number(dot.dataset.point) * traceDuration;
-				play(
-					dot,
-					{
-						opacity: [0, 1],
-						scale: [0.6, 1],
-					},
-					delay,
-					440,
-					"ease-out",
-				);
-			}
-		}
 		const controller = new AbortController();
 		const { signal } = controller;
 		const stop = () => {

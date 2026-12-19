@@ -33,6 +33,7 @@ export function MainWatermark() {
 			className="motion-safe:data-pending:invisible pointer-events-none fixed inset-0 z-0 hidden overflow-hidden min-[900px]:block"
 		>
 			<svg
+				data-ribbon
 				viewBox="0 0 1200 900"
 				fill="none"
 				focusable="false"
@@ -59,11 +60,6 @@ export function MainWatermark() {
 						<stop offset="0.72" stopColor="white" stopOpacity="0.82" />
 						<stop offset="1" stopColor="white" />
 					</linearGradient>
-					<radialGradient id="main-watermark-rosette-fade">
-						<stop offset="0" stopColor="white" />
-						<stop offset="0.7" stopColor="white" stopOpacity="0.9" />
-						<stop offset="1" stopColor="white" stopOpacity="0" />
-					</radialGradient>
 					<mask
 						id="main-watermark-ribbon-mask"
 						maskUnits="userSpaceOnUse"
@@ -80,18 +76,9 @@ export function MainWatermark() {
 							fill="url(#main-watermark-ribbon-fade)"
 						/>
 					</mask>
-					<mask id="main-watermark-rosette-mask">
-						<circle
-							cx="1040"
-							cy="650"
-							r="330"
-							fill="url(#main-watermark-rosette-fade)"
-						/>
-					</mask>
 				</defs>
 
 				<g
-					data-ribbon
 					mask="url(#main-watermark-ribbon-mask)"
 					className="stroke-brand/[0.1] dark:stroke-brand/[0.14]"
 					strokeWidth="0.8"
@@ -99,7 +86,6 @@ export function MainWatermark() {
 					{RIBBON_OFFSETS.map((offset) => (
 						<path
 							key={`top-${offset}`}
-							pathLength="1"
 							d={RIBBON_PATH}
 							transform={`translate(0 ${180 + offset}) scale(3 1)`}
 						/>
@@ -107,14 +93,46 @@ export function MainWatermark() {
 					{[-8, 0, 8].map((offset) => (
 						<path
 							key={`bottom-${offset}`}
-							pathLength="1"
 							d={RIBBON_PATH}
 							transform={`translate(45 ${180 + offset}) scale(3 -1) translate(0 -96)`}
 						/>
 					))}
 				</g>
-
-				<g data-rosette style={{ transformOrigin: "1040px 650px" }}>
+			</svg>
+			{/* Move a tightly bounded layer so the masked strokes are painted once. */}
+			<div
+				data-rosette
+				className="absolute"
+				style={{
+					// Preserve the 1200 x 900 artwork's scale and centre at (1040, 650).
+					width: "calc(56rem * 640 / 900)",
+					aspectRatio: "1",
+					top: "calc(4rem + 56rem * 330 / 900)",
+					left: "calc(100vw - min(16rem, max(0px, 25vw - 18rem)) - 27.5rem + 56rem * 120 / 900)",
+				}}
+			>
+				<svg
+					viewBox="720 330 640 640"
+					fill="none"
+					focusable="false"
+					className="size-full"
+				>
+					<title>Guilloché-Rosette</title>
+					<defs>
+						<radialGradient id="main-watermark-rosette-fade">
+							<stop offset="0" stopColor="white" />
+							<stop offset="0.7" stopColor="white" stopOpacity="0.9" />
+							<stop offset="1" stopColor="white" stopOpacity="0" />
+						</radialGradient>
+						<mask id="main-watermark-rosette-mask">
+							<circle
+								cx="1040"
+								cy="650"
+								r="330"
+								fill="url(#main-watermark-rosette-fade)"
+							/>
+						</mask>
+					</defs>
 					<g
 						mask="url(#main-watermark-rosette-mask)"
 						className="stroke-brand/[0.13] dark:stroke-brand/[0.17]"
@@ -160,8 +178,8 @@ export function MainWatermark() {
 							<circle key={radius} cx="1040" cy="650" r={radius} />
 						))}
 					</g>
-				</g>
-			</svg>
+				</svg>
+			</div>
 		</div>
 	);
 }
