@@ -51,6 +51,71 @@ export function useDashboardOpening() {
 			1050,
 		);
 
+		const foil = document.querySelector("[data-foil]");
+		if (foil) {
+			// Share the engraved paths with the resting watermark, but only
+			// reveal the stationary impression once the moving seal has landed.
+			for (const seal of document.querySelectorAll("[data-watermark-seal]")) {
+				play(seal, { opacity: [0, 1] }, 1510, 600);
+			}
+			const draw = {
+				strokeDasharray: ["1 1", "1 1"],
+				strokeDashoffset: [1, 0],
+			};
+			foil.querySelectorAll("ellipse, circle").forEach((line, i) => {
+				play(line, draw, 90 + i * 14, 980, "ease-in-out");
+			});
+			document.querySelectorAll("[data-ribbon] path").forEach((strand, i) => {
+				play(strand, draw, 80 + i * 38, 1350, "ease-in-out");
+			});
+			play(
+				foil,
+				{
+					opacity: [0, 0.9, 1, 1, 0],
+					transform: [
+						"translate(80%, -24%) rotate(-85deg) scale(.5)",
+						"translate(14%, -29%) rotate(-42deg) scale(.76)",
+						"translate(-3%, -4%) rotate(4deg) scale(1.03)",
+						"translate(0%, 0%) rotate(0deg) scale(1)",
+						"translate(0%, 0%) rotate(0deg) scale(1)",
+					],
+					offset: [0, 0.32, 0.58, 0.74, 1],
+					easing: [
+						"ease-in",
+						"ease-out",
+						"ease-in-out",
+						"ease-in-out",
+						"linear",
+					],
+				},
+				0,
+				2400,
+			);
+			for (const [part, lift] of [
+				["relief", "3px 5px"],
+				["bevel", "-1px -2px"],
+			] as const) {
+				play(
+					foil.querySelector(`[data-${part}]`),
+					{
+						translate: ["0 0", lift, lift, "0 0"],
+						offset: [0, 0.32, 0.78, 1],
+					},
+					80,
+					1656,
+					"ease-in-out",
+				);
+			}
+			play(
+				foil.querySelector("[data-rake]"),
+				{
+					maskPosition: ["0% 0", "100% 0"],
+				},
+				890,
+				1170,
+			);
+		}
+
 		const sheet = {
 			opacity: [0.4, 1],
 			transform: [
@@ -61,17 +126,17 @@ export function useDashboardOpening() {
 		root.querySelectorAll("[data-kpi]").forEach((card, i) => {
 			const delay = 220 + i * 125;
 			play(card, sheet, delay, 1050, settle);
-			const glint =
-				"linear-gradient(110deg, transparent 38%, #d3ac5718 46%, #fff9db45 50%, #d3ac571a 52%, transparent 62%)";
 			play(
 				card,
 				{
-					backgroundImage: [glint, glint],
-					backgroundSize: ["300% 100%", "300% 100%"],
-					backgroundPosition: ["100% 0", "0% 0"],
+					boxShadow: [
+						"0 1px 3px #0001, inset 0 0 0 transparent",
+						"0 3px 10px #8a531620, inset -2px 2px 0 #e7b958bb",
+						"0 1px 3px #0001, inset 1px 1px 0 transparent",
+					],
 				},
-				delay + 120,
-				1050,
+				1510 + (3 - i) * 125,
+				610,
 				"ease-in-out",
 			);
 		});
