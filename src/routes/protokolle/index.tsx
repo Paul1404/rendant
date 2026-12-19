@@ -164,6 +164,7 @@ function ProtokolleListPage() {
 	return (
 		<div ref={dashboard} className="space-y-8">
 			<PageHeader
+				className="[--reveal-duration:588ms]"
 				eyebrow="Buchhaltung"
 				title="Kassenzählprotokolle"
 				description={

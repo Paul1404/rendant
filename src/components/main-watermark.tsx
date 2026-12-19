@@ -102,10 +102,10 @@ export function MainWatermark() {
 			{/* Move a tightly bounded layer so the masked strokes are painted once. */}
 			<div
 				data-rosette
-				className="absolute"
+				className="absolute w-[40rem]"
 				style={{
-					// Preserve the 1200 x 900 artwork's scale and centre at (1040, 650).
-					width: "calc(56rem * 640 / 900)",
+					// Round to an even pixel size so WebKit keeps the pivot stationary.
+					width: "round(nearest, 56rem * 640 / 900, 2px)",
 					aspectRatio: "1",
 					top: "calc(4rem + 56rem * 330 / 900)",
 					left: "calc(100vw - min(16rem, max(0px, 25vw - 18rem)) - 27.5rem + 56rem * 120 / 900)",
