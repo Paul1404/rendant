@@ -171,7 +171,7 @@ export function FinanceOverview({
 			</div>
 
 			{hasTrend ? (
-				<Card>
+				<Card data-trend>
 					<CardHeader className="pb-2">
 						<div className="flex flex-wrap items-start justify-between gap-3">
 							<div className="space-y-1">
@@ -508,7 +508,11 @@ function KpiCard({
 	const valueTone =
 		tone === "negative" ? "negative" : hero ? "primary" : "default";
 	return (
-		<Card variant={hero ? "hero" : "default"} className="lift gap-0 py-4">
+		<Card
+			data-kpi
+			variant={hero ? "hero" : "default"}
+			className="lift gap-0 py-4"
+		>
 			<CardContent>
 				<div className="flex items-center justify-between gap-2">
 					{/* Wraps rather than truncates: at 375px the column is 96px and
