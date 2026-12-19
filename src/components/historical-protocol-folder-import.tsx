@@ -1167,7 +1167,7 @@ function EditItemDialog({
 					<div className="grid gap-4 sm:grid-cols-2">
 						<div className="sm:col-span-2 rounded-lg border bg-muted/20 p-3 text-xs">
 							<p className="font-mono">{item.path}</p>
-							<p className="mt-1 text-muted-foreground">
+							<p data-financial className="mt-1 text-muted-foreground">
 								Erkannt: {item.detected.date ?? "kein Datum"} ·{" "}
 								{item.detected.detail || "keine Details"} ·{" "}
 								{item.detected.revenueCent == null
@@ -1241,6 +1241,7 @@ function EditItemDialog({
 							{(id) => (
 								<Input
 									id={id}
+									data-financial
 									inputMode="decimal"
 									value={revenue}
 									onChange={(event) => setRevenue(event.target.value)}
@@ -1251,6 +1252,7 @@ function EditItemDialog({
 							{(id) => (
 								<Input
 									id={id}
+									data-financial
 									inputMode="decimal"
 									value={expenses}
 									onChange={(event) => setExpenses(event.target.value)}

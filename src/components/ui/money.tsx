@@ -27,6 +27,7 @@ export function Money({
 }) {
 	return (
 		<span
+			data-financial
 			className={cn(
 				"font-mono tabular-nums whitespace-nowrap",
 				emphasis && "font-semibold",

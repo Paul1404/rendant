@@ -460,6 +460,7 @@ export function HelperHourCategoriesForm({
 						<div className="flex max-w-sm gap-2">
 							<Input
 								aria-label="Wert einer Helferstunde in Euro"
+								data-financial
 								inputMode="decimal"
 								value={rateInput}
 								onChange={(event) => setRateInput(event.target.value)}

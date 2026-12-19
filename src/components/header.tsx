@@ -15,6 +15,7 @@ import { authClient } from "@/lib/auth-client";
 import { visibleNavigation } from "@/lib/navigation";
 import { firstClubPath } from "@/lib/permissions";
 import { cn } from "@/lib/utils";
+import { FinancialPrivacy } from "./financial-privacy";
 
 export function Header() {
 	const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -31,9 +32,8 @@ export function Header() {
 
 	return (
 		<header className="sticky top-0 z-30 border-b border-nav-accent/20 bg-nav text-nav-foreground shadow-sm">
-			{/* Same max width and padding as the page container in route.tsx, so
-			    the wordmark and the page title share one left edge. */}
-			<div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-6 2xl:flex 2xl:justify-between 2xl:gap-4">
+			{/* Allow extra room when navigation and controls share a row. */}
+			<div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-6 2xl:max-w-[96rem] 2xl:flex 2xl:justify-between 2xl:gap-4">
 				<Link
 					to={firstClubPath(user)}
 					aria-label="Rendant Startseite"
@@ -71,25 +71,30 @@ export function Header() {
 					</div>
 				</nav>
 
-				<div className="flex shrink-0 items-center justify-end gap-1">
-					<TenantSwitcher user={user} />
-					<ThemeToggle variant="nav" />
+				<div className="contents min-[440px]:flex shrink-0 items-center justify-end gap-1">
+					<div className="max-[440px]:order-2 max-[440px]:col-span-2">
+						<TenantSwitcher user={user} />
+					</div>
+					<div className="flex items-center gap-1">
+						<FinancialPrivacy />
+						<ThemeToggle variant="nav" />
 
-					<span
-						className="mx-1 hidden h-5 w-px bg-nav-accent/25 sm:block"
-						aria-hidden
-					/>
-					<Button
-						variant="ghost"
-						size="sm"
-						onClick={logout}
-						aria-label="Abmelden"
-						disabled={pending}
-						className="text-nav-foreground/70 hover:bg-white/8 hover:text-nav-foreground focus-visible:border-nav-accent focus-visible:ring-nav-accent/80"
-					>
-						<LogOut className="h-4 w-4 sm:mr-1.5" />
-						<span className="hidden sm:inline">Abmelden</span>
-					</Button>
+						<span
+							className="mx-1 hidden h-5 w-px bg-nav-accent/25 sm:block"
+							aria-hidden
+						/>
+						<Button
+							variant="ghost"
+							size="sm"
+							onClick={logout}
+							aria-label="Abmelden"
+							disabled={pending}
+							className="text-nav-foreground/70 hover:bg-white/8 hover:text-nav-foreground focus-visible:border-nav-accent focus-visible:ring-nav-accent/80"
+						>
+							<LogOut className="h-4 w-4 sm:mr-1.5" />
+							<span className="hidden sm:inline">Abmelden</span>
+						</Button>
+					</div>
 				</div>
 
 				<nav

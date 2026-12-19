@@ -96,7 +96,9 @@ export function SumupSettingsForm({
 				} else {
 					const res = await orpcClient.settings.testSumup();
 					toast.success(
-						`Verbindung steht. Heute ${res.anzahl} Kartenzahlungen, ${formatCent(res.kartenzahlung_cent)}.`,
+						<span
+							data-financial
+						>{`Verbindung steht. Heute ${res.anzahl} Kartenzahlungen, ${formatCent(res.kartenzahlung_cent)}.`}</span>,
 					);
 				}
 			} catch (e) {

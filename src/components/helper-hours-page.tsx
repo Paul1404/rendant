@@ -1778,6 +1778,7 @@ function HelperHoursBudgets({
 								<Label htmlFor="hh-expense-amount">Kaufbetrag in Euro</Label>
 								<Input
 									id="hh-expense-amount"
+									data-financial
 									inputMode="decimal"
 									placeholder="49,90"
 									value={expenseForm.betrag}

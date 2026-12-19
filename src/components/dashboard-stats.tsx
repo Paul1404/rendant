@@ -533,6 +533,7 @@ function KpiCard({
 				</div>
 				{value !== undefined ? (
 					<span
+						data-financial
 						className={cn(
 							"mt-2 block font-mono font-semibold tracking-tight tabular-nums",
 							hero ? "text-primary" : "text-foreground",
@@ -560,7 +561,9 @@ function KpiCard({
 					/>
 				)}
 				{hint ? (
-					<div className="mt-1 text-xs text-muted-foreground">{hint}</div>
+					<div data-financial className="mt-1 text-xs text-muted-foreground">
+						{hint}
+					</div>
 				) : null}
 			</CardContent>
 		</Card>

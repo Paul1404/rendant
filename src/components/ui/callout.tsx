@@ -83,7 +83,7 @@ export function CalloutList({
 	items,
 	className,
 }: {
-	items: { id: string; message: string }[];
+	items: { id: string; message: string; financial?: boolean }[];
 	className?: string;
 }) {
 	return (
@@ -94,7 +94,7 @@ export function CalloutList({
 						aria-hidden
 						className="mt-1.5 inline-block size-1 shrink-0 rounded-full bg-current opacity-60"
 					/>
-					<span>{item.message}</span>
+					<span data-financial={item.financial}>{item.message}</span>
 				</li>
 			))}
 		</ul>

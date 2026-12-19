@@ -173,7 +173,10 @@ function AuditPage() {
 											{Object.keys(event.metadata ?? {}).length ? (
 												<details className="mt-2 text-xs text-muted-foreground">
 													<summary className="cursor-pointer">Details</summary>
-													<pre className="mt-2 max-w-md overflow-auto whitespace-pre-wrap rounded-md bg-muted/60 p-2">
+													<pre
+														data-financial
+														className="mt-2 max-w-md overflow-auto whitespace-pre-wrap rounded-md bg-muted/60 p-2"
+													>
 														{JSON.stringify(event.metadata, null, 2)}
 													</pre>
 												</details>

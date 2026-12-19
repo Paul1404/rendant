@@ -79,7 +79,7 @@ export function RevenueHighlights({
 							{highlights.entryCount}{" "}
 							{highlights.entryCount === 1 ? "Eintrag" : "Einträge"} insgesamt.
 						</p>
-						<p className="mt-1 text-xs text-muted-foreground">
+						<p data-financial className="mt-1 text-xs text-muted-foreground">
 							Davon {formatCent(highlights.protocolCent)} aus
 							Kassenzählprotokollen und {formatCent(highlights.historicalCent)}{" "}
 							aus Altunterlagen.
@@ -172,7 +172,7 @@ function YearStrip({ highlights }: { highlights: RevenueHighlightsData }) {
 	return (
 		<div>
 			<FieldLabel className="text-primary/80">Umsatz je Jahr</FieldLabel>
-			<div className="mt-3 overflow-x-auto">
+			<div data-financial className="mt-3 overflow-x-auto">
 				<ul className="flex min-w-full items-end gap-1.5" aria-hidden>
 					{highlights.years.map((year) => {
 						const best = highlights.bestYear?.year === year.year;
@@ -180,8 +180,8 @@ function YearStrip({ highlights }: { highlights: RevenueHighlightsData }) {
 						return (
 							<li
 								key={year.year}
-								className="flex min-w-[1.6rem] flex-1 flex-col items-center gap-1.5"
 								title={`${year.year}: ${formatCent(year.revenueCent)}`}
+								className="flex min-w-[1.6rem] flex-1 flex-col items-center gap-1.5"
 							>
 								<span
 									className={cn(
@@ -224,7 +224,7 @@ function YearStrip({ highlights }: { highlights: RevenueHighlightsData }) {
 					})}
 				</ul>
 			</div>
-			<ul className="sr-only">
+			<ul data-financial className="sr-only">
 				{highlights.years.map((year) => (
 					<li key={year.year}>
 						{year.year}: {formatCent(year.revenueCent)}
@@ -247,10 +247,10 @@ function YearToDateHint({
 	// than the amount it is measured against.
 	if (Math.abs(yearToDate.deltaPct) >= 999) {
 		return (
-			<>
+			<span data-financial>
 				{yearToDate.previousYear} lag bis zum selben Stichtag bei{" "}
 				{formatCent(yearToDate.previousRevenueCent)}
-			</>
+			</span>
 		);
 	}
 	const up = yearToDate.deltaPct > 0.5;
@@ -258,6 +258,7 @@ function YearToDateHint({
 	const Icon = up ? ArrowUpRight : down ? ArrowDownRight : Minus;
 	return (
 		<span
+			data-financial
 			className={cn(
 				"inline-flex items-center gap-1",
 				up && "text-success",

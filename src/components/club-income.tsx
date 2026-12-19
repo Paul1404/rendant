@@ -57,18 +57,20 @@ export function ClubIncome({ entries }: { entries: ComparisonEntry[] }) {
 				<dl className="grid gap-3 text-sm sm:grid-cols-3">
 					<div>
 						<dt>Kassen und Altunterlagen</dt>
-						<dd className="text-lg font-semibold">{money(turnover)}</dd>
+						<dd data-financial className="text-lg font-semibold">
+							{money(turnover)}
+						</dd>
 					</div>
 					<div>
 						<dt>Bezahlte Mitgliedsbeiträge</dt>
-						<dd className="text-lg font-semibold">
+						<dd data-financial className="text-lg font-semibold">
 							{money(paidContributions)}
 						</dd>
 					</div>
 					{!overlap && (
 						<div>
 							<dt>Gesamteinnahmen</dt>
-							<dd className="text-xl font-semibold text-primary">
+							<dd data-financial className="text-xl font-semibold text-primary">
 								{money(total)}
 							</dd>
 						</div>
@@ -80,14 +82,14 @@ export function ClubIncome({ entries }: { entries: ComparisonEntry[] }) {
 						getrennt.
 					</p>
 				)}
-				<p className="border-t pt-3 text-sm">
+				<p data-financial className="border-t pt-3 text-sm">
 					Von den bezahlten Beiträgen wurden {money(year.submitted)} per SEPA
 					eingezogen. Insgesamt abgerechnet: {money(year.billed)}. Offen:{" "}
 					{money(year.open)}. Zum Einzug vorbereitet: {money(year.pending)}.
 				</p>
 				{[year, next].map((y) =>
 					y && y.forecast !== null ? (
-						<p className="text-sm" key={y.year}>
+						<p data-financial className="text-sm" key={y.year}>
 							Beitragsprognose {y.year} <strong>{money(y.forecast)}</strong>
 							{y.estimated > 0 &&
 								` (davon ${money(y.estimated)} mit ungeklärtem Zahler)`}

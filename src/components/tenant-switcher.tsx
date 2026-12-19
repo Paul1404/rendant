@@ -57,7 +57,7 @@ export function TenantSwitcher({ user }: { user: SessionUser }) {
 
 	if (user.tenantHostBound) {
 		return (
-			<span className="flex max-w-28 items-center gap-1.5 px-2 text-sm text-nav-foreground/90 sm:max-w-40">
+			<span className="flex max-w-28 max-[440px]:max-w-full items-center gap-1.5 px-2 text-sm text-nav-foreground/90 sm:max-w-40">
 				<Building2 className="h-4 w-4 shrink-0" aria-hidden />
 				<span className="sr-only">Verein: {user.tenant.name}</span>
 				<span aria-hidden className="truncate">
@@ -73,11 +73,13 @@ export function TenantSwitcher({ user }: { user: SessionUser }) {
 				<Button
 					variant="ghost"
 					size="sm"
-					className="max-w-40 text-nav-foreground/90 hover:bg-white/8 hover:text-nav-foreground focus-visible:border-nav-accent focus-visible:ring-nav-accent/80"
+					className="max-w-40 max-[440px]:max-w-full text-nav-foreground/90 hover:bg-white/8 hover:text-nav-foreground focus-visible:border-nav-accent focus-visible:ring-nav-accent/80"
 					aria-label={`Verein: ${user.tenant.name}`}
 				>
 					<Building2 className="h-4 w-4 shrink-0 sm:mr-1.5" />
-					<span className="hidden truncate sm:inline">{user.tenant.name}</span>
+					<span className="hidden truncate max-[440px]:inline sm:inline">
+						{user.tenant.name}
+					</span>
 				</Button>
 			</DialogTrigger>
 			<DialogContent>
