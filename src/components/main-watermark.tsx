@@ -1,5 +1,6 @@
 import { useRouterState } from "@tanstack/react-router";
 import { useLayoutEffect, useState } from "react";
+import { animateDecoration } from "@/lib/motion";
 
 const OUTER_ROSETTE_ANGLES = Array.from(
 	{ length: 12 },
@@ -107,13 +108,34 @@ export function MainWatermark() {
 				<button
 					type="button"
 					aria-label="Guilloché drehen"
-					className="pointer-events-auto block size-full cursor-pointer rounded-full outline-none focus-visible:outline-2 focus-visible:outline-brass min-[1200px]:[clip-path:circle(48%)] motion-safe:transition-colors motion-safe:hover:bg-brass/5 focus-visible:bg-brass/10"
+					className="group/foil pointer-events-auto block size-full cursor-pointer rounded-full outline-none focus-visible:outline-2 focus-visible:outline-brass min-[1200px]:[clip-path:circle(48%)] motion-safe:transition-colors motion-safe:hover:bg-brass/5 focus-visible:bg-brass/10"
+					onPointerMove={({ currentTarget, clientX, clientY, pointerType }) => {
+						if (
+							!dashboard ||
+							pointerType === "touch" ||
+							matchMedia("(prefers-reduced-motion: reduce)").matches
+						)
+							return;
+						const light = currentTarget.querySelector(
+							"radialGradient[data-light]",
+						);
+						const rect = currentTarget.getBoundingClientRect();
+						light?.setAttribute(
+							"cx",
+							String(720 + (640 * (clientX - rect.left)) / rect.width),
+						);
+						light?.setAttribute(
+							"cy",
+							String(330 + (640 * (clientY - rect.top)) / rect.height),
+						);
+					}}
 					onClick={({ currentTarget }) => {
 						if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
 							return;
 						const art = currentTarget.querySelector("svg");
 						if (!art || art.getAnimations().length) return;
-						art.animate(
+						animateDecoration(
+							art,
 							{
 								transform: ["rotate(0deg)", "rotate(360deg)"],
 								scale: [1, 1.04, 1],
@@ -131,6 +153,19 @@ export function MainWatermark() {
 					>
 						<title>Guilloché-Rosette</title>
 						<defs>
+							<radialGradient
+								id="foil"
+								data-light
+								gradientUnits="userSpaceOnUse"
+								cx="1040"
+								cy="650"
+								r="152"
+							>
+								<stop stopColor="#18ae97" />
+								<stop offset=".35" stopColor="#8273c4" />
+								<stop offset=".65" stopColor="#cb9232" stopOpacity=".65" />
+								<stop offset="1" stopColor="#47afa4" stopOpacity="0" />
+							</radialGradient>
 							<radialGradient id="main-watermark-rosette-fade">
 								<stop offset="0" stopColor="white" />
 								<stop offset="0.7" stopColor="white" stopOpacity="0.9" />
@@ -150,37 +185,47 @@ export function MainWatermark() {
 							className="stroke-brand/[0.13] dark:stroke-brand/[0.17]"
 							strokeWidth="0.8"
 						>
-							{OUTER_ROSETTE_ANGLES.map((angle) => (
-								<ellipse
-									key={`outer-${angle}`}
-									cx="1040"
-									cy="650"
-									rx="266"
-									ry="102"
-									transform={`rotate(${angle} 1040 650)`}
-								/>
-							))}
-							{MIDDLE_ROSETTE_ANGLES.map((angle) => (
-								<ellipse
-									key={`middle-${angle}`}
-									cx="1040"
-									cy="650"
-									rx="182"
-									ry="60"
-									transform={`rotate(${angle} 1040 650)`}
-								/>
-							))}
-							{INNER_ROSETTE_ANGLES.map((angle) => (
-								<ellipse
-									key={`inner-${angle}`}
-									cx="1040"
-									cy="650"
-									rx="109"
-									ry="35"
-									transform={`rotate(${angle} 1040 650)`}
-								/>
-							))}
+							<g id="foil-lines">
+								{OUTER_ROSETTE_ANGLES.map((angle) => (
+									<ellipse
+										key={`outer-${angle}`}
+										cx="1040"
+										cy="650"
+										rx="266"
+										ry="102"
+										transform={`rotate(${angle} 1040 650)`}
+									/>
+								))}
+								{MIDDLE_ROSETTE_ANGLES.map((angle) => (
+									<ellipse
+										key={`middle-${angle}`}
+										cx="1040"
+										cy="650"
+										rx="182"
+										ry="60"
+										transform={`rotate(${angle} 1040 650)`}
+									/>
+								))}
+								{INNER_ROSETTE_ANGLES.map((angle) => (
+									<ellipse
+										key={`inner-${angle}`}
+										cx="1040"
+										cy="650"
+										rx="109"
+										ry="35"
+										transform={`rotate(${angle} 1040 650)`}
+									/>
+								))}
+							</g>
 						</g>
+						{dashboard && (
+							<use
+								href="#foil-lines"
+								stroke="url(#foil)"
+								strokeWidth="1.45"
+								className="opacity-0 motion-safe:transition-opacity motion-safe:group-hover/foil:opacity-65"
+							/>
+						)}
 						<g
 							mask="url(#main-watermark-rosette-mask)"
 							className="stroke-brass/[0.16] dark:stroke-brass/[0.21]"

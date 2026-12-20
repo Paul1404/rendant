@@ -13,10 +13,11 @@ import {
 	TrendingUp,
 	X,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { BarList } from "@/components/charts/bar-list";
 import { RevenueAreaChart } from "@/components/charts/revenue-area-chart";
 import { SplitBar } from "@/components/charts/split-bar";
+import { RevenueFigure } from "@/components/revenue-figure";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Money } from "@/components/ui/money";
@@ -49,7 +50,7 @@ type Props = {
 	items: ProtokollRow[];
 	historicalItems: HistoricalRevenueLike[];
 	seriesNow: Date;
-	initialGranularity: Granularity;
+	granularity: Granularity;
 	selectedDrilldown?: DateWindow;
 	onChartChange: (
 		granularity: Granularity,
@@ -79,13 +80,12 @@ export function FinanceOverview({
 	items,
 	historicalItems,
 	seriesNow,
-	initialGranularity,
+	granularity,
 	selectedDrilldown,
 	onChartChange,
 }: Props) {
 	const combined = income && !income.overlap ? income : undefined;
-	const [granularity, setGranularity] =
-		useState<Granularity>(initialGranularity);
+
 	const series = useMemo(
 		() => computeSeries(items, granularity, seriesNow, historicalItems),
 		[items, historicalItems, granularity, seriesNow],
@@ -120,8 +120,9 @@ export function FinanceOverview({
 								? "Nur Kasse"
 								: `Umsatz · ${rangeLabel}`
 					}
-					value={combined ? formatCentSymbol(combined.total) : undefined}
-					cent={period.revenueTotal}
+					value={
+						<RevenueFigure cent={combined?.total ?? period.revenueTotal} />
+					}
 					hint={
 						combined ? (
 							<Link to="/protokolle/umsaetze" className="hover:underline">
@@ -190,7 +191,6 @@ export function FinanceOverview({
 											type="button"
 											aria-pressed={active}
 											onClick={() => {
-												setGranularity(g);
 												onChartChange(g, undefined);
 											}}
 											className={cn(
@@ -533,7 +533,7 @@ function KpiCard({
 				</div>
 				{value !== undefined ? (
 					<span
-						data-financial
+						data-financial={hero ? undefined : true}
 						className={cn(
 							"mt-2 block font-mono font-semibold tracking-tight tabular-nums",
 							hero ? "text-primary" : "text-foreground",

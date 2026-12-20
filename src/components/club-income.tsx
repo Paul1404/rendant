@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { RevenueFigure } from "@/components/revenue-figure";
 import { Card, CardContent } from "@/components/ui/card";
 import type { ComparisonEntry } from "@/lib/anlass-comparison";
 import { annualIncome } from "@/lib/club-income";
@@ -57,21 +58,21 @@ export function ClubIncome({ entries }: { entries: ComparisonEntry[] }) {
 				<dl className="grid gap-3 text-sm sm:grid-cols-3">
 					<div>
 						<dt>Kassen und Altunterlagen</dt>
-						<dd data-financial className="text-lg font-semibold">
-							{money(turnover)}
+						<dd className="text-lg font-semibold">
+							<RevenueFigure cent={turnover} />
 						</dd>
 					</div>
 					<div>
 						<dt>Bezahlte Mitgliedsbeiträge</dt>
-						<dd data-financial className="text-lg font-semibold">
-							{money(paidContributions)}
+						<dd className="text-lg font-semibold">
+							<RevenueFigure cent={paidContributions} />
 						</dd>
 					</div>
 					{!overlap && (
 						<div>
 							<dt>Gesamteinnahmen</dt>
-							<dd data-financial className="text-xl font-semibold text-primary">
-								{money(total)}
+							<dd className="text-xl font-semibold text-primary">
+								<RevenueFigure cent={total} />
 							</dd>
 						</div>
 					)}

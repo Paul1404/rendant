@@ -3,6 +3,12 @@
 Alle nennenswerten Änderungen an diesem Projekt. Neueste zuerst. Die Version
 hier entspricht `package.json` und der Versionsmarke in der App.
 
+## 1.66.0 - 2026-12-20
+
+- Jeder Beleg hat ein eigenes Linienmuster aus seiner Prüfsumme. Du siehst es in den Belegdetails und auf neu erstellten PDFs. Bereits gespeicherte PDFs bleiben unverändert.
+- Nach dem Speichern oder Stornieren bestätigt ein Stempel die Buchung oder das Storno.
+- Beim Jahreswechsel rollen die Umsatzziffern ein. Ein Tipp auf das Eurozeichen dreht die Münze. Auf der Übersicht schimmert die Rosette unter dem Mauszeiger und um zwei Uhr nachts gibt es einen besonderen Gruß.
+
 ## 1.65.0 - 2026-12-19
 
 - Mit dem Auge neben der Farbauswahl verwischst du Beträge und Diagramme. Die Einstellung bleibt beim Seitenwechsel und Neuladen im selben Tab erhalten. Ein weiterer Klick zeigt die Zahlen wieder an.

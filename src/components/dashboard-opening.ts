@@ -4,7 +4,7 @@ const timeScale = 1.4;
 const traceStart = 610;
 const traceDuration = 1450;
 
-// Own the timeline on the route, above the keyed period and chart controls.
+// Own the timeline on the route, above the period and chart controls.
 export function useDashboardOpening() {
 	const ref = useRef<HTMLDivElement>(null);
 	useLayoutEffect(() => {

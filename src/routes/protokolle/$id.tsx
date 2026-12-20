@@ -45,6 +45,7 @@ import { DENOMINATIONS } from "@/lib/denominations";
 import { formatCent } from "@/lib/money";
 import { orpc } from "@/lib/orpc";
 import { hasPermission } from "@/lib/permissions";
+import { receiptPattern } from "@/lib/receipt-pattern";
 import { requireClubPermission } from "@/lib/route-permissions";
 import {
 	formatUstSatz as formatUstSatzLib,
@@ -592,14 +593,20 @@ function ProtokollDetailPage() {
 						</CardTitle>
 					</CardHeader>
 					<CardContent className="space-y-1 break-all font-mono text-xs text-muted-foreground">
-						<p>
-							<span className="mr-1 text-foreground">SHA256:</span>
-							{protokoll.pdf_sha256}
+						<p className="flex items-center gap-3">
+							<ReceiptSeal hash={protokoll.pdf_sha256} />
+							<span>
+								<span className="mr-1 text-foreground">SHA256:</span>
+								{protokoll.pdf_sha256}
+							</span>
 						</p>
 						{protokoll.storno_pdf_sha256 ? (
-							<p>
-								<span className="mr-1 text-foreground">Storno-SHA256:</span>
-								{protokoll.storno_pdf_sha256}
+							<p className="flex items-center gap-3">
+								<ReceiptSeal hash={protokoll.storno_pdf_sha256} />
+								<span>
+									<span className="mr-1 text-foreground">Storno-SHA256:</span>
+									{protokoll.storno_pdf_sha256}
+								</span>
 							</p>
 						) : null}
 					</CardContent>
@@ -745,5 +752,30 @@ function UmsatzUstBreakdown({
 				</tbody>
 			</table>
 		</div>
+	);
+}
+
+function ReceiptSeal({ hash }: { hash: string }) {
+	return (
+		<svg
+			aria-hidden="true"
+			className="size-20 shrink-0 text-primary"
+			viewBox="0 0 400 400"
+			stroke="currentColor"
+			strokeWidth="2"
+			fill="none"
+		>
+			{receiptPattern(hash).map((petal) => (
+				<ellipse
+					key={petal.rx + petal.transform}
+					cx={200}
+					cy={200}
+					{...petal}
+				/>
+			))}
+			{[176, 168, 116].map((r) => (
+				<circle key={r} cx="200" cy="200" r={r} className="stroke-brass" />
+			))}
+		</svg>
 	);
 }

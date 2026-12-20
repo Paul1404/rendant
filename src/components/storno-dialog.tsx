@@ -3,6 +3,7 @@ import { useRouter } from "@tanstack/react-router";
 import { Ban, Loader2 } from "lucide-react";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
+import { ProtocolStamp } from "@/components/protocol-stamp";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -45,10 +46,13 @@ export function StornoDialog({ protokollId }: { protokollId: string }) {
 					id: protokollId,
 					storno_grund: grund.trim(),
 				});
-				toast.success("Beleg storniert");
+
 				setOpen(false);
 				await queryClient.invalidateQueries();
 				await router.invalidate();
+				toast.success(<ProtocolStamp cancelled />, {
+					description: "Beleg storniert",
+				});
 			} catch (e) {
 				toast.error(orpcMessage(e, "Stornierung fehlgeschlagen"));
 			}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import * as v from "valibot";
 import {
-	addIsoCalendarDays,
+	addIsoCalendarDays,isTwoAmBerlin,
 	isIsoCalendarDate,
 	isoCalendarDayDifference,
 } from "@/lib/date";
@@ -39,3 +39,10 @@ describe("export date range", () => {
 		).toBe(false);
 	});
 });
+
+it("shows the night greeting during the Berlin 02 hour in summer and winter",()=>{
+ expect(isTwoAmBerlin(new Date("2026-07-01T00:00Z"))).toBe(true)
+ expect(isTwoAmBerlin(new Date("2026-01-01T01:59Z"))).toBe(true)
+ expect(isTwoAmBerlin(new Date("2026-01-01T02:00Z"))).toBe(false)
+ expect(isTwoAmBerlin(new Date("2026-03-29T01:00Z"))).toBe(false)
+})

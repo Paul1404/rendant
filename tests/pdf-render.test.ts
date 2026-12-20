@@ -1,3 +1,4 @@
+import {receiptPattern} from "@/lib/receipt-pattern"
 import { describe, expect, it } from "vitest";
 import { emptyCounts } from "@/lib/denominations";
 import { renderProtokollPdf } from "@/server/services/pdf";
@@ -59,3 +60,13 @@ describe("renderProtokollPdf", () => {
 		expect(cancelled.buffer.length).toBeGreaterThan(active.buffer.length);
 	});
 });
+
+it("reproduces receipt geometry from each document's accounting hash",async()=>{
+const original=await renderProtokollPdf(pdfSmokeData(false))
+const cancelled=await renderProtokollPdf(pdfSmokeData(true))
+const pattern=receiptPattern(original.hash)
+expect(pattern).toEqual(receiptPattern(original.hash))
+expect(pattern).not.toEqual(receiptPattern(cancelled.hash))
+expect(pattern).not.toEqual(receiptPattern(original.hash.slice(0,-2)+"aa"))
+expect(pattern.length).toBeLessThanOrEqual(30)
+})

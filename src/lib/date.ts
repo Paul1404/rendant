@@ -207,3 +207,14 @@ const timeFormatter = new Intl.DateTimeFormat("de-DE", {
 export function formatTimeDe(value: Date | string): string {
 	return timeFormatter.format(toDate(value));
 }
+
+const berlinClock = new Intl.DateTimeFormat("de-DE", {
+	hour: "2-digit",
+	hourCycle: "h23",
+	timeZone: BERLIN_TZ,
+});
+export function isTwoAmBerlin(date: Date) {
+	return berlinClock
+		.formatToParts(date)
+		.some((part) => part.type === "hour" && part.value === "02");
+}
