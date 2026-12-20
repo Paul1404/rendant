@@ -7,6 +7,7 @@ import {
 	Trophy,
 } from "lucide-react";
 import { useMemo } from "react";
+import { RevenueFigure } from "@/components/revenue-figure";
 import { Card, CardContent } from "@/components/ui/card";
 import { Money } from "@/components/ui/money";
 import { FieldLabel } from "@/components/ui/section";
@@ -66,11 +67,9 @@ export function RevenueHighlights({
 						<FieldLabel className="text-primary/80">
 							Gesamtumsatz {span}
 						</FieldLabel>
-						<Money
+						<RevenueFigure
 							cent={highlights.totalCent}
-							tone="primary"
-							emphasis
-							className="mt-2 block text-[clamp(1.6rem,7vw,2.6rem)] leading-none tracking-tight"
+							className="mt-2 block text-primary font-mono font-semibold text-[clamp(1.6rem,7vw,2.6rem)] leading-none tracking-tight"
 						/>
 						<p className="mt-3 text-sm text-muted-foreground">
 							{highlights.dateCount}{" "}

@@ -15,6 +15,7 @@ import { PROTOKOLL_TITEL } from "@/lib/constants";
 import { formatDateDe, formatDateTimeDe } from "@/lib/date";
 import { DENOMINATIONS, type Denomination } from "@/lib/denominations";
 import { formatCent } from "@/lib/money";
+import { receiptPattern } from "@/lib/receipt-pattern";
 import { formatUstSatz, groupByUstRate, hasUstBreakdown } from "@/lib/ust";
 import {
 	type VereinStammdaten,
@@ -35,10 +36,6 @@ const BRAND = {
 	danger: "#8C2F24",
 	dangerPale: "#F8EDE9",
 } as const;
-
-const GUILLOCHE_ROTATIONS = [
-	0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165,
-] as const;
 
 function RendantMark({ size = 28 }: { size?: number }) {
 	return (
@@ -64,28 +61,16 @@ function RendantMark({ size = 28 }: { size?: number }) {
 	);
 }
 
-function GuillocheWatermark() {
+function GuillocheWatermark({ hash }: { hash: string }) {
 	return (
 		<Svg fixed style={watermarkStyles.guilloche} viewBox="0 0 400 400">
-			<G fill="none" stroke={BRAND.forest} strokeWidth={0.6} opacity={0.055}>
-				{GUILLOCHE_ROTATIONS.map((rotation) => (
+			<G fill="none" stroke={BRAND.forest} strokeWidth={0.6} opacity={0.105}>
+				{receiptPattern(hash).map((petal) => (
 					<Ellipse
-						key={rotation}
+						key={petal.rx + petal.transform}
 						cx={200}
 						cy={200}
-						rx={152}
-						ry={58}
-						transform={`rotate(${rotation} 200 200)`}
-					/>
-				))}
-				{[0, 45, 90, 135].map((rotation) => (
-					<Ellipse
-						key={`inner-${rotation}`}
-						cx={200}
-						cy={200}
-						rx={104}
-						ry={34}
-						transform={`rotate(${rotation} 200 200)`}
+						{...petal}
 					/>
 				))}
 				<Circle cx={200} cy={200} r={176} />
@@ -99,8 +84,8 @@ function GuillocheWatermark() {
 const watermarkStyles = StyleSheet.create({
 	guilloche: {
 		position: "absolute",
-		right: -92,
-		bottom: -62,
+		right: -30,
+		bottom: 8,
 		width: 310,
 		height: 310,
 	},
@@ -549,7 +534,7 @@ export function ProtokollDocument({ data }: { data: ProtokollPdfData }) {
 			language="de-DE"
 		>
 			<Page size="A4" style={styles.page}>
-				<GuillocheWatermark />
+				<GuillocheWatermark hash={data.pdfHash} />
 				{data.storno ? (
 					<Text fixed style={styles.watermark}>
 						STORNIERT

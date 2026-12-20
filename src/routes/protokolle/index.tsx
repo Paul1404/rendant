@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Plus, Receipt, SearchX } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useContributions } from "@/components/club-income";
 import { useDashboardOpening } from "@/components/dashboard-opening";
 import { FinanceOverview } from "@/components/dashboard-stats";
@@ -20,6 +21,7 @@ import {
 	parseTimeRange,
 	type TimeRange,
 } from "@/lib/dashboard-stats";
+import { isTwoAmBerlin } from "@/lib/date";
 import {
 	computeContext,
 	computePeriod,
@@ -105,6 +107,13 @@ function ProtokolleListPage() {
 	const includeStorniert = search.storno === true;
 	const timeRange: TimeRange = search.range ?? "year";
 	const selectedYear = search.jahr;
+	const [night, setNight] = useState(false);
+	useEffect(() => {
+		const refresh = () => setNight(isTwoAmBerlin(new Date()));
+		refresh();
+		const timer = setInterval(refresh, 60000);
+		return () => clearInterval(timer);
+	}, []);
 	const showContributions =
 		(user.role === "admin" || user.role === "board") &&
 		(timeRange === "year" ||
@@ -165,7 +174,7 @@ function ProtokolleListPage() {
 		<div ref={dashboard} className="space-y-8">
 			<PageHeader
 				className="[--reveal-duration:588ms]"
-				eyebrow="Buchhaltung"
+				eyebrow={night ? "Die Kasse schläft nie." : "Buchhaltung"}
 				title="Kassenzählprotokolle"
 				description={
 					canCreate
@@ -186,7 +195,6 @@ function ProtokolleListPage() {
 
 			{hasAnyData || income?.paidContributions ? (
 				<FinanceOverview
-					key={`${selectedYear ?? timeRange}-${search.chart ?? "default"}`}
 					income={income}
 					contributionsUnavailable={unavailable}
 					period={period}
@@ -203,7 +211,7 @@ function ProtokolleListPage() {
 					seriesNow={
 						selectedYear ? new Date(selectedYear, 11, 31, 12) : new Date()
 					}
-					initialGranularity={
+					granularity={
 						search.chart ??
 						(selectedYear || timeRange === "year" ? "month" : "day")
 					}

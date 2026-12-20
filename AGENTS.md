@@ -162,6 +162,9 @@ update the appropriate canonical documentation in the same change.
   state. Only clean fresh, provably unpublished uploads; an ambiguous database
   failure must retain them. Protocol hashes describe accounting data, while
   DATEV delivery and source archive hashes describe stored file bytes.
+- Render receipt artwork from the stored accounting hash for each document,
+  including the separate cancellation hash. Keep the shared vector geometry
+  out of hash inputs and never regenerate stored PDFs for artwork changes.
 - DATEV Upload Mail sends stored PDFs only, through admin-only UI actions. The
   configurable recipient is restricted to `uploadmail.datev.de`; use the
   explicitly approved sender and existing encrypted SMTP transport. A durable

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
+import { ProtocolStamp } from "@/components/protocol-stamp";
 import { SanityWarnings } from "@/components/sanity-warnings";
 import {
 	SumupImportDialog,
@@ -819,12 +820,15 @@ export function ProtokollForm({
 				} else {
 					clearLocalPref(LOCAL_PREF_KEYS.lastRegisterId);
 				}
-				toast.success("Protokoll gespeichert");
+
 				await queryClient.invalidateQueries();
 				await navigate({
 					to: "/protokolle/$id",
 					params: { id: body.id },
 					ignoreBlocker: true,
+				});
+				toast.success(<ProtocolStamp />, {
+					description: "Protokoll gespeichert",
 				});
 			} catch (e) {
 				toast.error(orpcMessage(e, "Speichern fehlgeschlagen"));
