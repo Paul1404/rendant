@@ -1,5 +1,5 @@
 import { useRouterState } from "@tanstack/react-router";
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { animateDecoration } from "@/lib/motion";
 
 const OUTER_ROSETTE_ANGLES = Array.from(
@@ -27,6 +27,61 @@ export function MainWatermark() {
 	});
 	const [pending, setPending] = useState(dashboard);
 	useLayoutEffect(() => setPending(false), []);
+	const button = useRef<HTMLButtonElement>(null);
+	useLayoutEffect(() => {
+		const target = button.current;
+		const art = target?.querySelector("svg");
+		const light = art?.querySelector("radialGradient[data-light]");
+		if (!dashboard || !target || !art || !light) return;
+		const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+		let frame = 0;
+		let pointer: DOMPoint | undefined;
+		const clear = () => {
+			cancelAnimationFrame(frame);
+			frame = 0;
+			pointer = undefined;
+			delete target.dataset.lit;
+		};
+		const paint = () => {
+			frame = 0;
+			const matrix = art.getScreenCTM();
+			if (!matrix || !pointer || reduced.matches) return clear();
+			const { x, y } = pointer.matrixTransform(matrix.inverse());
+			if (!Number.isFinite(x + y)) return clear();
+			light.setAttribute("cx", String(x));
+			light.setAttribute("cy", String(y));
+			target.dataset.lit = "";
+			// The opening and spin can move the art under a stationary pointer.
+			if (
+				art.getAnimations().length ||
+				target.parentElement?.getAnimations().length
+			)
+				frame = requestAnimationFrame(paint);
+		};
+		const track = (event: PointerEvent) => {
+			if (event.pointerType === "touch" || reduced.matches) return clear();
+			pointer = new DOMPoint(event.clientX, event.clientY);
+			if (!frame) frame = requestAnimationFrame(paint);
+		};
+		const spin = () => {
+			if (pointer && !frame) frame = requestAnimationFrame(paint);
+		};
+		target.addEventListener("pointerenter", track);
+		target.addEventListener("pointermove", track);
+		target.addEventListener("pointerleave", clear);
+		target.addEventListener("pointercancel", clear);
+		target.addEventListener("click", spin);
+		reduced.addEventListener("change", clear);
+		return () => {
+			clear();
+			target.removeEventListener("pointerenter", track);
+			target.removeEventListener("pointermove", track);
+			target.removeEventListener("pointerleave", clear);
+			target.removeEventListener("pointercancel", clear);
+			target.removeEventListener("click", spin);
+			reduced.removeEventListener("change", clear);
+		};
+	}, [dashboard]);
 	return (
 		<div
 			data-pending={pending || undefined}
@@ -108,27 +163,8 @@ export function MainWatermark() {
 				<button
 					type="button"
 					aria-label="Guilloché drehen"
-					className="group/foil pointer-events-auto block size-full cursor-pointer rounded-full outline-none focus-visible:outline-2 focus-visible:outline-brass min-[1200px]:[clip-path:circle(48%)] motion-safe:transition-colors motion-safe:hover:bg-brass/5 focus-visible:bg-brass/10"
-					onPointerMove={({ currentTarget, clientX, clientY, pointerType }) => {
-						if (
-							!dashboard ||
-							pointerType === "touch" ||
-							matchMedia("(prefers-reduced-motion: reduce)").matches
-						)
-							return;
-						const light = currentTarget.querySelector(
-							"radialGradient[data-light]",
-						);
-						const rect = currentTarget.getBoundingClientRect();
-						light?.setAttribute(
-							"cx",
-							String(720 + (640 * (clientX - rect.left)) / rect.width),
-						);
-						light?.setAttribute(
-							"cy",
-							String(330 + (640 * (clientY - rect.top)) / rect.height),
-						);
-					}}
+					className="group/foil pointer-events-auto block size-full cursor-pointer rounded-full focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-brass min-[1200px]:[clip-path:circle(48%)] focus-visible:-outline-offset-4"
+					ref={button}
 					onClick={({ currentTarget }) => {
 						if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
 							return;
@@ -151,7 +187,6 @@ export function MainWatermark() {
 						focusable="false"
 						className="size-full max-[1200px]:[&_g]:stroke-2 max-[1200px]:[&_g:first-of-type]:stroke-brand/45 max-[1200px]:[&_g:last-of-type]:stroke-brass/60"
 					>
-						<title>Guilloché-Rosette</title>
 						<defs>
 							<radialGradient
 								id="foil"
@@ -161,11 +196,15 @@ export function MainWatermark() {
 								cy="650"
 								r="152"
 							>
-								<stop stopColor="#18ae97" />
-								<stop offset=".35" stopColor="#8273c4" />
-								<stop offset=".65" stopColor="#cb9232" stopOpacity=".65" />
-								<stop offset="1" stopColor="#47afa4" stopOpacity="0" />
+								<stop stopColor="#f4cd76" />
+								<stop offset=".32" stopColor="#ce963e" stopOpacity=".84" />
+								<stop offset=".58" stopColor="#d29578" stopOpacity=".42" />
+								<stop offset="1" stopColor="#9baa83" stopOpacity="0" />
 							</radialGradient>
+							{/* A single light field avoids rotating the gradient with each ellipse. */}
+							<mask id="foil-mask">
+								<use href="#foil-lines" stroke="white" strokeWidth="1.35" />
+							</mask>
 							<radialGradient id="main-watermark-rosette-fade">
 								<stop offset="0" stopColor="white" />
 								<stop offset="0.7" stopColor="white" stopOpacity="0.9" />
@@ -219,11 +258,14 @@ export function MainWatermark() {
 							</g>
 						</g>
 						{dashboard && (
-							<use
-								href="#foil-lines"
-								stroke="url(#foil)"
-								strokeWidth="1.45"
-								className="opacity-0 motion-safe:transition-opacity motion-safe:group-hover/foil:opacity-65"
+							<rect
+								x="720"
+								y="330"
+								width="640"
+								height="640"
+								mask="url(#foil-mask)"
+								fill="url(#foil)"
+								className="opacity-0 motion-safe:transition-opacity motion-safe:group-data-lit/foil:opacity-50"
 							/>
 						)}
 						<g
