@@ -3,6 +3,10 @@
 Alle nennenswerten Änderungen an diesem Projekt. Neueste zuerst. Die Version
 hier entspricht `package.json` und der Versionsmarke in der App.
 
+## 1.66.1 - 2026-12-20
+
+- Auf der Übersicht folgt ein feiner Goldschimmer dem Mauszeiger auch beim Drehen der Rosette. Die flächige Hervorhebung und der Hinweis beim Überfahren entfallen.
+
 ## 1.66.0 - 2026-12-20
 
 - Jeder Beleg hat ein eigenes Linienmuster aus seiner Prüfsumme. Du siehst es in den Belegdetails und auf neu erstellten PDFs. Bereits gespeicherte PDFs bleiben unverändert.
